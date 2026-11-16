@@ -40,6 +40,7 @@
     App.Include("src/quests/sleepneili/sleepneili.js")
     App.Include("src/quests/tangmen/tangrou.js")
     App.Include("src/quests/tangmen/tangbiao.js")
+    App.Include("src/quests/makeyao/makeyao.js")
 
 })(App)
 

@@ -210,6 +210,58 @@ baijin xiangquan|baijin xiangquan|白金项圈|buy|jin fuhuan|buy 白金项圈
 liujin wanlian|liujin wanlian|鎏金腕链|buy|jin fuhuan|buy 鎏金腕链
 zijin jiezhi|zijin jiezhi|紫金戒指|buy|jin fuhuan|buy 紫金戒指
 
+xiong dan|xiong dan|熊胆|buy|ping yizhi|buy 熊胆 from ping yizhi|2
+hong hua|hong hua|红花|buy|ping yizhi|buy 红花 from ping yizhi|
+dang gui|dang gui|当归|buy|ping yizhi|buy 当归 from ping yizhi|
+ling zhi|ling zhi|灵芝|buy|ping yizhi|buy 灵芝 from ping yizhi|3
+qian jinzi|qian jinzi|千金子|buy|ping yizhi|buy 千金子 from ping yizhi|
+da huang|da huang|大黄|buy|ping yizhi|buy 大黄 from ping yizhi|
+niu huang|niu huang|牛黄|buy|ping yizhi|buy 牛黄 from ping yizhi|
+ju hua|ju hua|菊花|buy|ping yizhi|buy 菊花 from ping yizhi|
+teng huang|teng huang|藤黄|buy|ping yizhi|buy 藤黄 from ping yizhi|
+xiong huang|xiong huang|雄黄|buy|ping yizhi|buy 雄黄 from ping yizhi|
+ma huang|ma huang|麻黄|buy|ping yizhi|buy 麻黄 from ping yizhi|
+xie fen|xie fen|蝎粉|buy|ping yizhi|buy 蝎粉 from ping yizhi|
+ru xiang|ru xiang|乳香|buy|ping yizhi|buy 乳香 from ping yizhi|
+ren shen|ren shen|人参|buy|ping yizhi|buy 人参 from ping yizhi|2
+he shouwu|he shouwu|何首乌|buy|ping yizhi|buy 何首乌 from ping yizhi|2
+yan wo|yan wo|燕窝|buy|ping yizhi|buy 燕窝 from ping yizhi|6
+zhenzhu fen|zhenzhu fen|珍珠粉|buy|ping yizhi|buy 珍珠粉 from ping yizhi|2
+hu gu|hu gu|虎骨|buy|ping yizhi|buy 虎骨 from ping yizhi|101
+xue lian|xue lian|雪莲|buy|ping yizhi|buy 雪莲 from ping yizhi|4
+chong cao|chong cao|东虫夏草|buy|ping yizhi|buy 东虫夏草 from ping yizhi|2
+lan hua|lan hua|兰花|buy|ping yizhi|buy 兰花 from ping yizhi|
+du huo|du huo|独活|buy|ping yizhi|buy 独活 from ping yizhi|
+yuan zhi|yuan zhi|远志|buy|ping yizhi|buy 远志 from ping yizhi|
+fang feng|fang feng|防风|buy|ping yizhi|buy 防风 from ping yizhi|
+sha dan|sha dan|鲨胆|buy|ping yizhi|buy 鲨胆 from ping yizhi|2
+ha fen|ha fen|蛤粉|buy|ping yizhi|buy 蛤粉 from ping yizhi|
+xue jie|xue jie|血竭|buy|ping yizhi|buy 血竭 from ping yizhi|
+shan jia|shan jia|山甲|buy|ping yizhi|buy 山甲 from ping yizhi|
+tu gou|tu gou|土狗|buy|ping yizhi|buy 土狗 from ping yizhi|
+yang jinhua|yang jinhua|洋金花|buy|ping yizhi|buy 洋金花 from ping yizhi|
+chen pi|chen pi|陈皮|buy|ping yizhi|buy 陈皮 from ping yizhi|
+lu rong|lu rong|鹿茸|buy|ping yizhi|buy 鹿茸 from ping yizhi|
+huang qi|huang qi|黄芪|buy|ping yizhi|buy 黄芪 from ping yizhi|
+wu lingzhi|wu lingzhi|五灵脂|buy|ping yizhi|buy 五灵脂 from ping yizhi|
+tao xian|tao xian|桃仙|buy|ping yizhi|buy 桃仙 from ping yizhi|
+ling xian|ling xian|灵仙|buy|ping yizhi|buy 灵仙 from ping yizhi|
+zi hua|zi hua|紫花|buy|ping yizhi|buy 紫花 from ping yizhi|
+gan shiliu|gan shiliu|干石榴|buy|ping yizhi|buy 干石榴 from ping yizhi|
+chai hu|chai hu|柴胡|buy|ping yizhi|buy 柴胡 from ping yizhi|
+niu xi|niu xi|牛膝|buy|ping yizhi|buy 牛膝 from ping yizhi|
+sheng longgu|sheng longgu|生龙骨|buy|ping yizhi|buy 生龙骨 from ping yizhi|
+shan cha|shan cha|山茶|buy|ping yizhi|buy 山茶 from ping yizhi|
+chuan wu|chuan wu|川乌|buy|ping yizhi|buy 川乌 from ping yizhi|
+gui wei|gui wei|归尾|buy|ping yizhi|buy 归尾 from ping yizhi|
+mo yao|mo yao|没药|buy|ping yizhi|buy 没药 from ping yizhi|
+xi jiao|xi jiao|犀角|buy|ping yizhi|buy 犀角 from ping yizhi|2
+sheng di|sheng di|生地|buy|ping yizhi|buy 生地 from ping yizhi|
+tian qi|tian qi|田七|buy|ping yizhi|buy 田七 from ping yizhi|
+su mu|su mu|苏木|buy|ping yizhi|buy 苏木 from ping yizhi|
+fu zi|fu zi|附子|buy|ping yizhi|buy 附子 from ping yizhi|
+yanbo|yanbo|研钵|buy|ping yizhi|buy 研钵 from ping yizhi|
+
 coin|Coin|铜板|buy|qz|qu 99 coin
 qizi gangbiao|qizi gangbiao|七子刚镖|buy|tang biao|ask tang biao about 暗器;ask tang biao about 暗器;ask tang biao about 暗器;ask tang biao about 暗器;ask tang biao about 暗器;
 tie lianzi1000|Tie lianzi|铁莲子|buy|tang huai|buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子
