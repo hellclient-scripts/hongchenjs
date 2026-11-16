@@ -409,7 +409,7 @@
     //判断是否到了minpot
     App.Core.Study.HitMinPot = () => {
         let minpot = App.Quests.Data.MinPot
-        if (!minpot == null) {
+        if (minpot == null) {
             minpot = GetVariable("min_pot") - 0
         }
         return (!isNaN(minpot) && App.Data.Player.HP["潜能"] < (minpot - 0)) || App.Data.Player.HP["潜能"] <= 10
@@ -652,7 +652,7 @@
         if (learned) {
             App.Send("yun recover;yun regenerate")
             if (App.Core.Weapon.Touch) {
-                App.Send("#touch")
+                App.Send("#touch;yun refresh")
             }
             App.Send("hp")
 

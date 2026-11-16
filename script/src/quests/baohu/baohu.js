@@ -138,7 +138,7 @@ $.Module(function (App) {
                     if (($.Now() - Baohu.Data.Start) < baohuwait) {
                         App.Send("halt")
                         App.Core.Heal.TryTouch()
-                        $.RaiseStage("pause")
+                        // $.RaiseStage("pause")
                         $.RaiseStage("wait")
                     }
                 }

@@ -1,4 +1,4 @@
 (function () {
     App.ScriptID="hongchenjs"
-    App.Version = "0.20260521.0"
+    App.Version = "0.20261111.0"
 })()
