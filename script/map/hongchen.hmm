@@ -1,5 +1,5 @@
 HMM1.0>UTF8
-Info>红尘MUD地图|1793291151|
+Info>红尘MUD地图|1795421663|
 Room>100|柳园||||w,113,,1|
 Room>1007|小树林||||s,1008,,1|
 Room>1008|小树林||||s,1009,,1;n,1007,,1|
@@ -1562,6 +1562,13 @@ Room>995|舍身崖壁||||e,996,,1|
 Room>996|深潭|||||
 Room>997|深潭|||||
 Room>998|深潭|||||
+Room>yuenv-hszj|后山竹径||||s,yuenv-zhengdian,,1;w,yuenv-zhuwu,yn^,1;n,yuenv-nlsc,,1|
+Room>yuenv-nlsc|南林深处||||s,yuenv-hszj,,1|
+Room>yuenv-ynjp|越女剑派||||s,yuenv-zhulin,,1;n,yuenv-ywc,,1|
+Room>yuenv-ywc|演武场||||s,yuenv-ynjp,,1;n,yuenv-zhengdian,,1|
+Room>yuenv-zhengdian|正殿||||s,yuenv-ywc,,1;n,yuenv-hszj,,1|
+Room>yuenv-zhulin|竹林||||se,4140,,1;n,yuenv-ynjp,,1|
+Room>yuenv-zhuwu|竹屋||||e,yuenv-hszj,,1|
 Room>740|小桥|白驼山庄||室外=|e,782,,1;nw,760,,1|
 Room>743|草莓地|白驼山庄||室外=|ne,775,,1|
 Room>744|草坪|白驼山庄||室外=|w,773,,1|
@@ -3290,7 +3297,7 @@ Room>4136|海港|泉州城||室外=|w,4164,,1;enter chuan,4146,,50|
 Room>4137|嘉兴城|泉州城||室外=|e,4143,,1;s,4140,,1;w,4152,,1|
 Room>4138|嘉兴海港|泉州城||室外=|w,4143,,1;ask lao chuanfu about 出海\&give 1 gold to chuanfu,1628,,30|
 Room>4139|鸡笼港|泉州城||室外=|s,4133,,1|
-Room>4140|嘉兴南门|泉州城||室外=|s,4154,,1;se,2734,,1;e,4157,,1;sw,4142,,1;n,4137,,1|
+Room>4140|嘉兴南门|泉州城||室外=|s,4154,,1;se,2734,,1;e,4157,,1;sw,4142,,1;n,4137,,1;nw,yuenv-zhulin,,1|
 Room>4141|马厩|泉州城||室外=;safe=|nw,4164,,1;goto fuzhou,1302,,20;goto hangzhou,2724,,20;goto suzhou,1049,,20|
 Room>4142|马厩|泉州城||室外=;safe=|ne,4140,,1;goto hangzhou,2724,,20;goto suzhou,1049,,20;goto yangzhou,2494,,20;goto fuzhou,1302,,20|
 Room>4143|嘉兴南湖|泉州城||室外=|e,4138,,1;w,4137,,1;s,4157,,1;se,4144,,1|
@@ -4349,6 +4356,7 @@ Marker>item-yejuhua|4348|item||
 Marker>xisui jing|3847|item||
 Marker>job-fish|3873|job|钓鱼的位置|
 Marker>job-zhonghua|2302|job|种花的工作|
+Marker>a qing|yuenv-zhuwu|npc||阿青\|a qing
 Marker>a shi|3654|npc||阿时\|a shi
 Marker>a xiaoran|3654|npc||阿萧染\|a xiaoran
 Marker>a xiu|3066|npc||阿绣\|a xiu
@@ -4361,6 +4369,7 @@ Marker>ba tianshi|2011|npc||巴天石\|ba tianshi
 Marker>bai er|1276|npc||白二\|bai er
 Marker>bai shijing|2486|npc||白世镜\|bai shijing
 Marker>bai wanjian|3043|npc||白万剑\|bai wanjian
+Marker>bai yuan|yuenv-nlsc|npc||白猿\|bai yuan
 Marker>bai zizai|3014|npc||白自在\|bai zizai
 Marker>baisun daoren|9|npc||百损道人\|baisun daoren
 Marker>ban shuxian|817|npc||班淑娴\|ban shuxian
@@ -4927,8 +4936,10 @@ Marker>yu renyan|1287|npc||余人彦\|yu renyan
 Marker>yu yutong|3139|npc||余鱼同\|yu yutong
 Marker>yu zu|3888|npc||狱卒\|yu zu
 Marker>yue buqun|4089|npc||岳不群\|yue buqun
+Marker>yue chengying|yuenv-ywc|npc||越承影\|yue chengying
 Marker>yue lingshan|4122|npc||岳灵珊\|yue lingshan
 Marker>yue nv|4162|npc||越女\|yue nv
+Marker>yue qingshuang|yuenv-zhengdian|npc||越清霜\|yue qingshuang
 Marker>yue wife|4062|npc||岳夫人\|yue wife
 Marker>yun sumei|3217|npc||云素梅\|yun sumei
 Marker>yun zhonghe|437|npc||云中鹤\|yun zhonghe
@@ -5172,6 +5183,7 @@ Shortcut>rideto xiaoyao|ride||!noride=;!noshortcut=|rideto xiaoyao|315|ride=|2
 Shortcut>rideto xingxiu|ride||!noride=;!noshortcut=|rideto xingxiu|2855|ride=|2
 Shortcut>rideto xuanming|ride||!noride=;!noshortcut=|rideto xuanming|0|ride=|2
 Shortcut>rideto xuedao|ride||!noride=;!noshortcut=|rideto xuedao|260|ride=|2
+Shortcut>rideto yuenv|ride||!noride=;!noshortcut=|rideto yuenv|yuenv-ynjp|ride=|2
 Shortcut>rideto zhenyuan|ride||!noride=;!noshortcut=|rideto zhenyuan|3388|ride=|2
 Shortcut>rideto zhongzhou|ride||!noride=;!noshortcut=|rideto zhongzhou|512|ride=|2
 Shortcut>rideto1 bt|ride||!noride=;!noshortcut=|rideto1 bt|773|ride=|2

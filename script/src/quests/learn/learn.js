@@ -18,7 +18,7 @@ $.Module(function (App) {
                 $.PushCommands(
                     $.Prepare("common", context),
                     $.Function(() => { skill.Execute() }),
-                    $.Function(() => { Learn.Start() }),
+                    // $.Function(() => { Learn.Start() }),
                 )
             }
         }
@@ -87,7 +87,7 @@ $.Module(function (App) {
         if (App.Core.Study.AllCanLian().length > 0) {
             return () => { Learn.Start3(data) }
         }
-        if (App.Core.Study.JiquNotFinish(true) && App.Core.Study.NeedJiqu(App.Core.Study.Jiqu.Max)) {
+        if (App.Core.Study.JiquNotFinish() && App.Core.Study.NeedJiqu(App.Core.Study.Jiqu.Max)) {
             return () => { Learn.Start2(data) }
         }
         return null

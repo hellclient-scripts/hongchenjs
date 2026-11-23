@@ -699,8 +699,8 @@
         }, function (result) {
             App.Next()
         })
-    App.Core.Study.JiquNotFinish = function (withoutAutoLimit) {
-        return App.Data.Player.HP["体会"] > 60 && App.Core.Study.CanJiqu(withoutAutoLimit)
+    App.Core.Study.JiquNotFinish = function () {
+        return App.Data.Player.HP["体会"] > 60 && App.Core.Study.CanJiqu()
     }
     App.Core.Study.JiquPauseStep = function () {
         App.Commands.PushCommands(
@@ -735,7 +735,7 @@
             if (App.Core.Study.Jiqu.Limit > 0 && App.Core.Player.GetSkillLevelByID("martial-cognize") >= App.Core.Study.Jiqu.Limit) {
                 return false
             }
-            if (!withoutAutoLimit || (GetVariable("max_exp").trim().startsWith("+") && App.Params.JiquMaxAhead >= 0)) {
+            if (GetVariable("max_exp").trim().startsWith("+") && App.Params.JiquMaxAhead >= 0) {
                 let maxskill = App.Core.GetMaxSkillLevel(["martial-cognize"])
                 if (App.Core.Player.GetSkillLevelByID("martial-cognize") - (maxskill ? maxskill["等级"] : 0) > App.Params.JiquMaxAhead) {
                     return false
