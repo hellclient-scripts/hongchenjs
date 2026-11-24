@@ -148,7 +148,7 @@
         if (App.Data.Player.HP["气血百分比"] <= 20) {
             return function () {
                 App.Commands.PushCommands(
-                    App.Commands.NewDoCommand((App.Core.Dispel.Need ? "yun dispel;" : "") + "eat jinchuang yao;yun recover;yun regenerate;hp;i"),
+                    App.Commands.NewDoCommand((App.Core.Dispel.Need ? "yun recover;yun dispel;" : "") + "eat jinchuang yao;yun recover;yun regenerate;hp;i"),
                     App.NewNobusyCommand(),
                 )
                 if (!App.Data.Item.List.FindByIDLower("jinchuang yao").First()) {
@@ -168,7 +168,7 @@
                 let ts = App.Core.Timeslice.Current()
                 App.Commands.PushCommands(
                     $.Timeslice("修整-疗伤"),
-                    App.Commands.NewDoCommand(App.Core.Dispel.Need ? "yun heal;yun dispel" : "yun heal"),//避免因为中毒不吃药卡住
+                    App.Commands.NewDoCommand(App.Core.Dispel.Need ? "yun heal;yun recover;yun dispel" : "yun heal"),//避免因为中毒不吃药卡住
                     App.NewNobusyCommand(),
                     App.Commands.NewDoCommand("yun recover;yun regenerate;hp"),
                     App.NewSyncCommand(),
@@ -215,7 +215,7 @@
                 let ts = App.Core.Timeslice.Current()
                 App.Core.Timeslice.Change("修整-吃药")
                 App.Commands.PushCommands(
-                    App.Commands.NewDoCommand((App.Core.Dispel.Need ? "yun dispel;" : "") + "eat yangjing dan;yun recover;yun regenerate;hp;i"),
+                    App.Commands.NewDoCommand((App.Core.Dispel.Need ? "yun recover;yun dispel;" : "") + "eat yangjing dan;yun recover;yun regenerate;hp;i"),
                     App.NewNobusyCommand(),
                     $.Timeslice(ts),
                 )
@@ -353,7 +353,7 @@
                 )
             } else if (App.Core.Dispel.Need && App.Data.Player.HP["内力上限"] >= 300) {//dispel
                 App.Commands.PushCommands(
-                    App.Commands.NewDoCommand("yun dispel;hp"),
+                    App.Commands.NewDoCommand("yun recover;yun dispel;hp"),
                     App.Commands.NewWaitCommand(1000),
                     App.NewNobusyCommand(),
                     App.Core.Heal.NewRestCommand(),
