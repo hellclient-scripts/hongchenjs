@@ -1,5 +1,5 @@
 HMM1.0>UTF8
-Info>红尘MUD地图|1795421663|
+Info>红尘MUD地图|1795591052|
 Room>100|柳园||||w,113,,1|
 Room>1007|小树林||||s,1008,,1|
 Room>1008|小树林||||s,1009,,1;n,1007,,1|
@@ -3919,6 +3919,10 @@ Room>257|大雪山口|血刀门||室外=|sd,258,,1;n,256,,1|
 Room>258|雪山山谷|血刀门||室外=|ed,260,,1;nu,257,,1;enter,247,,1|
 Room>259|雪山山谷|血刀门||室外=|e,248,xd^,1;wd,260,,1|
 Room>260|忘忧谷|血刀门||室外=|wu,258,,1;eu,259,,1|
+Room>xuemo-entry|血魔副本|血魔|||s,xuemo-entry2,,1|
+Room>xuemo-entry2|诡异墓园入口|血魔|||n,xuemo-entry,,1|
+Room>xuemo-exit|诡异墓园出口|血魔|||s,xuemo-exit2,,1|
+Room>xuemo-exit2|墓园出口|血魔|||n,xuemo-exit,,1;out,2522,,1|
 Room>2957|泊舟坞|燕子坞||室外=|e,2978,,1;nd,2975,,1;yell boat,2968,,30;cross,2968,skill-dodge^300,1|
 Room>2968|太湖湖畔|燕子坞||室外=|ne,1059,,1;yell boat,2957,,30;cross,2957,skill-dodge^300,1|
 Room>2975|木梯|燕子坞||室外=|su,2957,,1;eu,2982,,1|
@@ -4350,6 +4354,11 @@ Marker>fuben-lgtd|4191|fuben|灵感塔底|
 Marker>fuben-tianlao|4197|fuben|天牢副本|
 Marker>fuben-tianlao-entry|5002|fuben|副本天牢入口开始处|
 Marker>fuben-tianlao-exit|5003|fuben|副本天牢出口|
+Marker>fuben-xuemo|4198|fuben|血魔副本|
+Marker>fuben-xuemo-entry|xuemo-entry|fuben||
+Marker>fuben-xuemo-entry2|xuemo-entry2|fuben||
+Marker>fuben-xuemo-exit|xuemo-exit|fuben||
+Marker>fuben-xuemo-exit2|xuemo-exit2|fuben||
 Marker>item-dingdian|4347|item||
 Marker>item-juyou|4346|item||
 Marker>item-yejuhua|4348|item||
