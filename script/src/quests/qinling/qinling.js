@@ -19,10 +19,18 @@ $.Module(function (App) {
     }
     //记录奖品
     let matcherDrop = /^当~~一声，一.(.+)从天而降，掉落在你面前。$/
+    let matcherCheck = "check!"
+
     //全局计划
     let PlanQuest = new App.Plan(
         App.Positions["Quest"],
         (task) => {
+            task.AddCatcher("core.giftbouns", (catcher, event) => {
+                if (event.Data.prompt == "通过这次锻炼") {
+                    App.Core.Analytics.Add(Quest.ID, App.CNumber.ParseNumber(event.Data.exp), App.CNumber.ParseNumber(event.Data.pot), App.CNumber.ParseNumber(event.Data.tihui))
+                }
+                return true
+            })
             //统计奖品
             task.AddTrigger(matcherDrop, (tri, result) => {
                 let gift = result[1]
@@ -30,6 +38,10 @@ $.Module(function (App) {
                     Qinling.Data.Gifts[gift] = 0
                 }
                 Qinling.Data.Gifts[gift]++
+                return true
+            })
+            task.AddTrigger(matcherCheck, (tri, result) => {
+                Quest.Cooldown(120000)
                 return true
             })
             //副本失败
@@ -75,7 +87,7 @@ $.Module(function (App) {
         App.Checker.GetCheck("weaponduration").Force()
         $.PushCommands(
             $.Prepare("", { WeaponDurationMin: 80 }),
-            $.To("2819"),
+            $.To("fuben-qinling"),
             $.Plan(PlanEnter)
         )
         $.Next()
@@ -97,7 +109,7 @@ $.Module(function (App) {
     }
     //初始化地图
     Qinling.Maze = () => {
-        App.Map.Room.ID = "2820"
+        App.Map.Room.ID = $.RID("fuben-qinling-entry2")
         if (App.Core.Fuben.Current == null) {
             Quest.Cooldown(120000)
             App.Send("quit")
@@ -105,17 +117,17 @@ $.Module(function (App) {
         }
         Qinling.AddApth()
         $.PushCommands(
-            $.To("2824"),
+            $.To("fuben-qinling-exit2", App.Core.Fuben.InFuben),
             $.Function(Qinling.KillQin),
         )
         $.Next()
     }
     //补全迷宫地图连接
     Qinling.AddApth = () => {
-        App.Core.Fuben.Current.AddPath("2820", App.Core.Fuben.Current.Landmark["entry"], "s")
-        App.Core.Fuben.Current.AddPath(App.Core.Fuben.Current.Landmark["entry"], "2820", "n")
-        App.Core.Fuben.Current.AddPath("2823", App.Core.Fuben.Current.Landmark["exit"], "n")
-        App.Core.Fuben.Current.AddPath(App.Core.Fuben.Current.Landmark["exit"], "2823", "s")
+        App.Core.Fuben.Current.AddPath($.RID("fuben-qinling-entry2"), App.Core.Fuben.Current.Landmark["entry"], "s")
+        App.Core.Fuben.Current.AddPath(App.Core.Fuben.Current.Landmark["entry"], $.RID("fuben-qinling-entry2"), "n")
+        App.Core.Fuben.Current.AddPath($.RID("fuben-qinling-exit"), App.Core.Fuben.Current.Landmark["exit"], "n")
+        App.Core.Fuben.Current.AddPath(App.Core.Fuben.Current.Landmark["exit"], $.RID("fuben-qinling-exit"), "s")
     }
     //杀老秦
     Qinling.KillQin = () => {
@@ -169,7 +181,7 @@ $.Module(function (App) {
                         Qinling.Data.Finished = true
                         App.Next()
                     }),
-                    $.Path(["out"]),
+                    $.Path(["out", "down"]),
                     $.Prepare("commonWithStudy"),
                 )
                 App.Next()

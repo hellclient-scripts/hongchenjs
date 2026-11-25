@@ -1,5 +1,5 @@
 HMM1.0>UTF8
-Info>红尘MUD地图|1795591052|
+Info>红尘MUD地图|1795596138|
 Room>100|柳园||||w,113,,1|
 Room>1007|小树林||||s,1008,,1|
 Room>1008|小树林||||s,1009,,1;n,1007,,1|
@@ -3266,6 +3266,10 @@ Room>46|树林|摩天崖||室外=|e,45,,1;w,47,,1;s,46,,1;n,48,,1|
 Room>47|树林|摩天崖||室外=|e,46,,1;w,47,,1;s,47,,1;n,47,,1|
 Room>48|树林|摩天崖||室外=|e,46,,1;w,46,,1;s,46,,1;n,46,,1|
 Room>50|崖底|摩天崖||室外=|climb lian,41,,1;n,42,,1|
+Room>qinling-entry|秦始皇陵墓入口|秦陵|||s,qinling-entry2,,1|
+Room>qinling-entry2|秦始皇陵墓入口|秦陵|||n,qinling-entry,,1|
+Room>qinling-exit|秦始皇陵墓出口|秦陵|||s,qinling-exit2,,1|
+Room>qinling-exit2|秦始皇陵墓出口|秦陵|||n,qinling-exit,,1;out,5007,,1|
 Room>119|朝阳洞|青城山||室外=|nu,131,,1;wd,141,,1|
 Room>120|古龙桥|青城山||室外=|nu,141,,1;sd,135,,1|
 Room>121|呼应亭|青城山||室外=|ed,132,,1|
@@ -4351,9 +4355,15 @@ Marker>zxl|2544||扬州醉仙楼|
 Marker>action-mingsi|4229|action|冥思位置|
 Marker>action-sleepneili|912|action|睡寒冰床位置|
 Marker>fuben-lgtd|4191|fuben|灵感塔底|
+Marker>fuben-qinling|4230|fuben||
+Marker>fuben-qinling-entry|qinling-entry|fuben||
+Marker>fuben-qinling-entry2|qinling-entry2|fuben||
+Marker>fuben-qinling-exit|qinling-exit|fuben||
+Marker>fuben-qinling-exit2|qinling-exit2|fuben||
 Marker>fuben-tianlao|4197|fuben|天牢副本|
 Marker>fuben-tianlao-entry|5002|fuben|副本天牢入口开始处|
 Marker>fuben-tianlao-exit|5003|fuben|副本天牢出口|
+Marker>fuben-void|5007|fuben||
 Marker>fuben-xuemo|4198|fuben|血魔副本|
 Marker>fuben-xuemo-entry|xuemo-entry|fuben||
 Marker>fuben-xuemo-entry2|xuemo-entry2|fuben||

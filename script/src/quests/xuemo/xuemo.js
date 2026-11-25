@@ -54,7 +54,7 @@ $.Module(function (App) {
     // 任务完成，请从出口离开迷宫！
     let matcherRewardFinish = "任务完成，请从出口离开迷宫！"
     let matcherReward = /^墓园的危机解除，你被奖励了：\s*(.+)点实战经验\s*(.+)点潜能\s*(.+)点体会\s*(.+)点威望\s*(.+)两黄金\s*任务完成，请从出口离开迷宫！$/
-    let matcherCheck = "checkcheck!"
+    let matcherCheck = "check!"
     let matcherFubenFail = "半昏半迷中，你觉得被人拎了起来，又重重的摔倒了地上。"
     let PlanQuest = new App.Plan(
         App.Positions["Quest"],
