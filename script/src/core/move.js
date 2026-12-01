@@ -36,6 +36,9 @@
     App.Sender.RegisterAlias("#try", function (data) {
         App.Send(data)
     })
+    App.Sender.RegisterAlias("#tryorfail", function (data) {
+        App.Send(data)
+    })
     //移动模块切换指令
     App.Map.OnModeChange = (map, old, mode) => {
         if (mode == "locate") {
@@ -253,6 +256,11 @@
                             }
                             if (App.Map.Move) {
                                 var last = App.Map.Move.GetLastStep()
+                                if (last && last.Command.startsWith("#tryorfail ")) {
+                                    App.Map.CancelMove()
+                                    App.Fail()
+                                    break
+                                }
                                 if (App.Map.Room.ID && last && last.Command.startsWith("#try ")) {
                                     App.Core.Blocker.BlockStepRetry()
                                     break

@@ -1,5 +1,5 @@
 HMM1.0>UTF8
-Info>红尘MUD地图|1795596138|
+Info>红尘MUD地图|1796029687|
 Room>100|柳园||||w,113,,1|
 Room>1007|小树林||||s,1008,,1|
 Room>1008|小树林||||s,1009,,1;n,1007,,1|
@@ -4419,7 +4419,7 @@ Marker>cheng yaojia|696|npc||程瑶迦\|cheng yaojia
 Marker>cheng ying|1622|npc||程英\|cheng ying
 Marker>cheng yuhuan|2507|npc||程玉环\|cheng yuhuan
 Marker>cheng zixue|3008|npc||成自学\|cheng zixue
-Marker>chengguang luohan|3895|npc||澄观\|chengguan luohan
+Marker>chengguan luohan|3895|npc||澄观\|chengguan luohan
 Marker>chenghe luohan|3903|npc||澄和\|chenghe luohan
 Marker>chengji luohan|3901|npc||澄寂\|chengji luohan
 Marker>chengjian luohan|3899|npc||澄坚\|chengjian luohan
@@ -4441,6 +4441,7 @@ Marker>chu yuan|2742|npc||褚圆\|chu yuan
 Marker>chuchen zi|2865|npc||出尘子\|chuchen zi
 Marker>cui biaotou|1329|npc||崔镖头\|cui biaotou
 Marker>cui zhifang|681|npc||崔志方\|cui zhifang
+Marker>da erba|1683|npc|达而巴\|da erba|
 Marker>da mo|3845|npc||达摩老祖\|da mo
 Marker>da tianlong|3701|npc||大天龙\|da tianlong
 Marker>dai jisi|2080|npc||黛绮丝\|dai jisi
@@ -5022,6 +5023,8 @@ Marker>zuo lengchan|274|npc||左冷禅\|zuo lengchan
 Marker>zuo zimu|595|npc||左子穆\|zuo zimu
 Marker>public_dazuo|4184|publc||公共打坐
 Marker>public_sleep|4184|public||公共休息
+Marker>reborn-qilinku|1493|reborn||
+Marker>reborn-ygbz|4217|reborn||
 Marker>shop-baihuzhai|1088|shop|百狐斋|
 Marker>shop-baodaiqiao|1017|shop|宝带桥|
 Marker>shop-baozipu|3661|shop|包子铺|

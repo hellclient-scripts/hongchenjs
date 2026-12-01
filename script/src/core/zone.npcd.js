@@ -113,7 +113,11 @@
     ).WithPaths(
         App.Zone.HousePaths
     )
-    App.Mapper.ExpandOptions = App.Mapper.HMM.MapperOptions.New().WithCommandNotContains(["goto ", "ask ", "cross", "yell ", "jump ", "enter ", "ride ","climb ","dive"])
+    App.Zone.GetCityRooms = function (city) {
+        let rooms = App.Mapper.Database.APIListRooms(App.Mapper.HMM.APIListOption.New().WithGroups([city]))
+        return rooms.map(room => room.Key)
+    }
+    App.Mapper.ExpandOptions = App.Mapper.HMM.MapperOptions.New().WithCommandNotContains(["goto ", "ask ", "cross", "yell ", "jump ", "enter ", "ride ", "climb ", "dive"])
     let npcdoptions = App.Mapper.ExpandOptions
     const NpcdMaxMove = 6
     //npcd最大移动步数

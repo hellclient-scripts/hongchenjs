@@ -1,5 +1,6 @@
 //区与模块
 (function (App) {
+    let objectModule = App.RequireModule("helllibjs/object/object.js")
     App.Zone = {}
     App.Zone.Maps = {}
     App.Zone.NPCDMaps = {}
@@ -52,6 +53,12 @@
     let CheckerIDLower = function (wanted) {
         return App.Map.Room.Data.Objects.FindByIDLower(wanted.Target).First()
     }
+    App.Zone.ExitChecker = function (wanted) {
+        if (App.Map.Room.Exits.indexOf(wanted.Target) > -1) {
+            return new objectModule.Object("Exit", wanted.Target, wanted.Target)
+        }
+        return null
+    }
     App.Zone.NameChecker = function (wanted) {
         let obj = App.Map.Room.Data.Objects.FindByName(wanted.Target).First()
         if (obj && obj.ID.indexOf(" ") > 0) {
@@ -77,7 +84,7 @@
         Loc = null//位置
         OnFound = null//找到的回调
         SingleStep = false//是否单布
-        Ordered = true//是否按顺序
+        Ordered = false//是否按顺序
         Next = App.Zone.DefaultNext//下一步的回调
         Checker = DefaultChecker//检查函数
         //链式调用

@@ -42,6 +42,11 @@
     App.Include("src/quests/tangmen/tangrou.js")
     App.Include("src/quests/tangmen/tangbiao.js")
     App.Include("src/quests/makeyao/makeyao.js")
-
+    App.Include("src/quests/reborn/ygbz.js")
+    App.Include("src/quests/reborn/qilinku.js")
+    App.Include("src/quests/reborn/ajsz.js")
+    App.Include("src/quests/reborn/jingyangong.js")
+    App.Include("src/quests/reborn/qiseyinluo.js")
+    App.Include("src/quests/reborn/tianjing.js")
 })(App)
 

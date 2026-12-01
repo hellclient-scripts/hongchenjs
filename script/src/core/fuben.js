@@ -18,14 +18,14 @@
     }
     App.Core.Fuben.InFuben = (move, map) => {
         move.Data.InFuben = true
-        move.Option.Fly = false
+        // move.Option.Fly = false
     }
     App.Core.Fuben.OnInitTags = (map) => {
-        if (!((App.Map.Room.ID || "").startsWith(`mazemap-`))) {
-            if (!map.Move || !map.Move.Data.InFuben) {
-                return
-            }
-        }
+        // if (!((App.Map.Room.ID || "").startsWith(`mazemap-`))) {
+        //     if (!map.Move || !map.Move.Data.InFuben) {
+        //         return
+        //     }
+        // }
         if (App.Core.Fuben.Current) {
             App.Core.Fuben.Current.Paths.forEach((p) => {
                 map.AddTemporaryPath(p)
@@ -88,13 +88,13 @@
                 data = data.replaceAll("  ", "　")
                 if (linenum % 2 == 0) {
                     let x = 0
+                    let newline = new line.Line()
+                    App.History.CurrentOutput.Words.forEach((w) => {
+                        newline.AppendWord(w.CopyStyle(w.Text.replaceAll("  ", "　")))
+                    })
                     for (var i = 0; i < data.length; i = i + 2) {
                         let room = App.Core.Fuben.Current.AddRoom(x, y)
                         if (data[i] == "●") {
-                            let newline = new line.Line()
-                            App.History.CurrentOutput.Words.forEach((w) => {
-                                newline.AppendWord(w.CopyStyle(w.Text.replaceAll("  ", "　")))
-                            })
                             let l = newline.Slice(i, 1)
                             switch (l.Words[0].Color) {
                                 case "Green":
@@ -103,6 +103,12 @@
                                 case "Magenta":
                                     App.Core.Fuben.Current.Landmark["exit"] = room
                                     break
+                            }
+                        }
+                        if (data[i] == "◎") {
+                            let l = newline.Slice(i, 1)
+                            if (l.Words[0].Blinking) {
+                                App.Core.Fuben.Current.Landmark["current"] = room
                             }
                         }
                         if (i > 0 && data[i - 1] == "─") {

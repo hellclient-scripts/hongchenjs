@@ -52,7 +52,7 @@ $.Module(function (App) {
     let San = {}
     San.GetContext = function () {
         let ctx = {
-            NeiliMinNumber: App.Data.Player.HPM["内力上限"] * 0.91,
+            NeiliMinNumber: App.Data.Player.HP["内力上限"] * 0.91,
         }
         ctx[App.Core.Assets.PrepareDataKey] = [rule]
         return ctx

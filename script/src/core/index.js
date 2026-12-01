@@ -57,6 +57,7 @@
     App.Include("src/core/questlock.js")
     App.Include("src/core/timeslice.js")
     App.Include("src/core/analytics.js")
+    App.Include("src/core/reborn.js")
     App.Core.Params.Load()
 
 })(App)

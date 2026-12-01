@@ -98,6 +98,7 @@
         Note("立刻停止运行")
         App.RaiseEvent(new App.Event("core.stop"))
         App.Quests.Reset()
+        App.Quests.Drop()
         App.Next()
     }
     App.Quests.Reset = function () {
@@ -191,6 +192,11 @@
         let maxpot = GetVariable("max_pot") - 0
         return !isNaN(maxpot) && maxpot > 0 && App.Data.Player.HP["潜能"] >= maxpot
     }))
+    //yunsuck
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("yunsuck", function (data, target) {
+        return (App.Data.Player.HPM["内力上限"] > App.Data.Player.HP["内力上限"]) && GetVariable("command").indexOf("yun suck") >= 0
+    }))
+
     //注册skill 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("skill", function (data, target) {
         let params = SplitN(data.trim(), " ", 2)
