@@ -3156,6 +3156,29 @@ Timers = []
   OmitFromOutput = false
   OmitFromCommandHistory = false
   
+[[Aliases]]
+  ID = "d1hr8s6gnogph3717sfh1s"
+  Name = "mojie"
+  Enabled = true
+  Match = "^#mojie (.+)$"
+  Send = "#start combine mojie %1||stop"
+  Script = ""
+  SendTo = 10
+  Sequence = 100
+  ExpandVariables = false
+  Temporary = false
+  OneShot = false
+  Regexp = true
+  Group = ""
+  IgnoreCase = false
+  KeepEvaluating = false
+  Menu = false
+  OmitFromLog = false
+  Variable = ""
+  ReverseSpeedwalk = false
+  OmitFromOutput = false
+  OmitFromCommandHistory = false
+
 [[RequiredParams]]
   Name = "id"
   Desc = "用户的id"

@@ -37,7 +37,7 @@ wielded>#carry any
 #drop id=wuming hua,jinshe book1,jinshe book2,jinshe book3,jiuyin zhenjing1,jiuyin zhenjing2,,baixiang hua
 
 //转世
-#home id=nvwa shi,qilin bi,jueshi haojian,jinggang quan,tian jing
+#home id=nvwa shi,qilin bi,jueshi haojian,jinggang quan,tian jing,mo jie
 //忘忧无花果
 #home id=baihu dan,qinglong dan,xuanwu dan,zhuque dan
 #carry id=wuhua guo

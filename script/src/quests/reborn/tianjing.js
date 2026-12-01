@@ -17,6 +17,7 @@ $.Module(function (App) {
     }
     let matcherTangFail = /^孟婆说道：这位.+，喝碗汤再走吧。$/
     let matcherYanluoFial = "十殿阎罗看了你一眼，喝道：你还不滚回去还阳，来这里凑什么热闹！"
+    let matcherSuccess = "你获得了一块寰宇天晶。"
     let PlanQuest = new App.Plan(
         App.Positions["Quest"],
         (task) => {
@@ -25,6 +26,9 @@ $.Module(function (App) {
             })
             task.AddTrigger(matcherYanluoFial, function (trigger, result, event) {
                 Tianjing.Fail()
+            })
+            task.AddTrigger(matcherSuccess, function (trigger, result, event) {
+                App.Log("你获得了一块寰宇天晶。")
             })
         }
     )
