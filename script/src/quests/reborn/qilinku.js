@@ -2,9 +2,20 @@ $.Module(function (App) {
     let QiLinKu = {}
     QiLinKu.Finished = false
     let matcherSuccess = "你随即将麒麟臂捡了起来。"
+    let matcherLater="现在有人正在洞里，你迟点再来吧。"
     let PlanQuest = new App.Plan(
         App.Positions["Quest"],
         (task) => {
+            task.AddTrigger(matcherLater, (tri, result) => {
+                App.Quests.Reset()
+                $.Insert(
+                    $.Path(["rideto gc"]),
+                    $.Function(() => {
+                        App.Quests.Restart()
+                    })
+                )
+                $.Next()
+            })
             task.AddTrigger(matcherSuccess, (tri, result) => {
                 App.Log("得到麒麟臂")
                 QiLinKu.Finished = true
@@ -34,7 +45,7 @@ $.Module(function (App) {
             $.Path(["#tryorfail go qilinku"]),
             $.Nobusy(),
             $.Do("unride"),
-            $.Path(["enter hole"]),
+            $.Do("enter hole"),
             $.Do("hp"),
             $.Sync(),
             $.Rest(),

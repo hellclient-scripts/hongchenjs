@@ -170,6 +170,7 @@ $.Module(function (App) {
     JingYanGong.Step8 = function () {
         if (App.Data.Item.List.FindByID("diyin xuemai").First() == null) {
             Note("没拿到地阴血脉")
+            Quest.Cooldown(660 * 1000)
             App.Quests.Reset()
             $.Insert(
                 $.Path(["rideto gc"]),

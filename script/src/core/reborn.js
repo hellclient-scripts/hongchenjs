@@ -11,6 +11,7 @@
         City = ""
         Time = 0
     }
+
     App.Core.Reborn = {}
     App.Core.Reborn.QiLinKu = null
     App.Core.Reborn.JingYanGong = null
@@ -61,5 +62,8 @@
         return true
     }
     App.BindEvent("line", App.Core.Reborn.OnLine)
-
+    App.BindEvent("core.reborn.code", function (event) {
+        let output = `${GetVariable("id")} 转世密码 ${event.Data.Wildcards[0]}`
+        world.writelog(output)
+    })
 })(App)
