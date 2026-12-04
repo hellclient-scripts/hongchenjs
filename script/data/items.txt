@@ -262,6 +262,60 @@ su mu|su mu|苏木|buy|ping yizhi|buy 苏木 from ping yizhi|
 fu zi|fu zi|附子|buy|ping yizhi|buy 附子 from ping yizhi|
 yanbo|yanbo|研钵|buy|ping yizhi|buy 研钵 from ping yizhi|
 
+force book1|force book|内功入门|buy|chen youde|buy 内功入门 from chen youde|
+sword book1|sword book|剑法入门|buy|chen youde|buy 剑法入门 from chen youde|
+hand book1|hand book|手法入门|buy|chen youde|buy 手法入门 from chen youde|
+parry book1|parry book|招架入门|buy|chen youde|buy 招架入门 from chen youde|
+cuff book1|cuff book|拳法入门|buy|chen youde|buy 拳法入门 from chen youde|
+unarmed book1|unarmed book|拳脚入门|buy|chen youde|buy 拳脚入门 from chen youde|
+finger book1|finger book|指法入门|buy|chen youde|buy 指法入门 from chen youde|
+strike book1|strike book|掌法入门|buy|chen youde|buy 掌法入门 from chen youde|
+throwing book1|throwing book|暗器入门|buy|chen youde|buy 暗器入门 from chen youde|
+staff book1|staff book|杖法入门|buy|chen youde|buy 杖法入门 from chen youde|
+club book1|club book|棍法入门|buy|chen youde|buy 棍法入门 from chen youde|
+claw book1|claw book|爪法入门|buy|chen youde|buy 爪法入门 from chen youde|
+dagger book1|dagger book|短兵入门|buy|chen youde|buy 短兵入门 from chen youde|
+dodge book1|dodge book|轻功入门|buy|chen youde|buy 轻功入门 from chen youde|
+hammer book1|hammer book|锤法入门|buy|chen youde|buy 锤法入门 from chen youde|
+whip book1|whip book|鞭法入门|buy|chen youde|buy 鞭法入门 from chen youde|
+force book2|force book|内功详解|buy|ma wude|buy 内功详解 from ma wude|2
+blade book2|blade book|刀法详解|buy|ma wude|buy 刀法详解 from ma wude|2
+sword book2|sword book|剑法详解|buy|ma wude|buy 剑法详解 from ma wude|2
+hand book2|hand book|手法详解|buy|ma wude|buy 手法详解 from ma wude|2
+parry book2|parry book|招架详解|buy|ma wude|buy 招架详解 from ma wude|2
+cuff book2|cuff book|拳法详解|buy|ma wude|buy 拳法详解 from ma wude|2
+unarmed book2|unarmed book|拳脚详解|buy|ma wude|buy 拳脚详解 from ma wude|2
+finger book2|finger book|指法详解|buy|ma wude|buy 指法详解 from ma wude|2
+strike book2|strike book|掌法详解|buy|ma wude|buy 掌法详解 from ma wude|2
+throwing book2|throwing book|暗器详解|buy|ma wude|buy 暗器详解 from ma wude|2
+staff book2|staff book|杖法详解|buy|ma wude|buy 杖法详解 from ma wude|2
+claw book2|claw book|爪法详解|buy|ma wude|buy 爪法详解 from ma wude|2
+dagger book2|dagger book|短兵详解|buy|ma wude|buy 短兵详解 from ma wude|2
+dodge book2|dodge book|轻功详解|buy|ma wude|buy 轻功详解 from ma wude|2
+hammer book2|hammer book|锤法详解|buy|ma wude|buy 锤法详解 from ma wude|2
+whip book2|whip book|鞭法详解|buy|ma wude|buy 鞭法详解 from ma wude|2
+force book3|force book|内功秘要|buy|long quan|buy 内功秘要 from long quan|6
+blade book3|blade book|刀法秘要|buy|long quan|buy 刀法秘要 from long quan|6
+sword book3|sword book|剑法秘要|buy|long quan|buy 剑法秘要 from long quan|6
+hand book3|hand book|手法秘要|buy|long quan|buy 手法秘要 from long quan|6
+parry book3|parry book|招架秘要|buy|long quan|buy 招架秘要 from long quan|6
+cuff book3|cuff book|拳法秘要|buy|long quan|buy 拳法秘要 from long quan|6
+unarmed book3|unarmed book|拳脚秘要|buy|long quan|buy 拳脚秘要 from long quan|6
+finger book3|finger book|指法秘要|buy|long quan|buy 指法秘要 from long quan|6
+strike book3|strike book|掌法秘要|buy|long quan|buy 掌法秘要 from long quan|6
+throwing book3|throwing book|暗器秘要|buy|long quan|buy 暗器秘要 from long quan|6
+staff book3|staff book|杖法秘要|buy|long quan|buy 杖法秘要 from long quan|6
+claw book3|claw book|爪法秘要|buy|long quan|buy 爪法秘要 from long quan|6
+dagger book3|dagger book|短兵秘要|buy|long quan|buy 短兵秘要 from long quan|6
+dodge book3|dodge book|轻功秘要|buy|long quan|buy 轻功秘要 from long quan|6
+whip book3|whip book|鞭法秘要|buy|long quan|buy 鞭法秘要 from long quan|6
+tangshi xuanji|tangshi xuanji|「唐诗选辑」|buy|zhu xi|buy 「唐诗选辑」 from zhu xi|
+tianmo jue|tianmo jue|天魔诀|buy|zhu xi|buy 天魔诀 from zhu xi|
+zhengqi_book|zhengqi_book|正气吟|buy|zhu xi|buy 正气吟 from zhu xi|
+literate book1|literate book1|「三字经」|buy|zhu xi|buy 「三字经」 from zhu xi|
+literate book3|literate book3|「千字文」|buy|zhu xi|buy 「千字文」 from zhu xi|3
+literate book2|literate book2|「百家姓」|buy|zhu xi|buy 「百家姓」 from zhu xi|
+
 coin|Coin|铜板|buy|qz|qu 99 coin
 qizi gangbiao|qizi gangbiao|七子刚镖|buy|tang biao|ask tang biao about 暗器;ask tang biao about 暗器;ask tang biao about 暗器;ask tang biao about 暗器;ask tang biao about 暗器;
 tie lianzi1000|Tie lianzi|铁莲子|buy|tang huai|buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子;buy 100 铁莲子

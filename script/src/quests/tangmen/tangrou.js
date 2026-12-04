@@ -39,6 +39,7 @@ $.Module(function (App) {
             }
             if (App.Data.Ask.Answers[0].Line == "唐柔双拳一抱，高声说道：“恭喜！恭喜！”") {
                 Quest.Cooldown(3600000)
+                App.Next()
                 return;
             }
             if (App.Data.Ask.Answers[0].Line == "唐柔说道：好好，干的好，你下去歇歇吧。") {

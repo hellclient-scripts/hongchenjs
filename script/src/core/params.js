@@ -61,6 +61,34 @@
         SetVariable("params", result.join("\n"))
         App.ReloadVariable()
     }
+    App.Core.Params.SetVariable = (id, val) => {
+        SetVariable(id, val)
+        Note(`设置变量 ${id} 为 ${val}`)
+    }
+    App.Core.Params.ReplaceVariable = (id, name, val) => {
+        let data = GetVariable(id) || ""
+        let lines = data.split("\n")
+        var result = []
+        let matched = false
+        for (let i = 0; i < lines.length; i++) {
+            if (lines[i].trim().startsWith(`${name}`)) {
+                if (val) {
+                    result.push(`${name} ${val}`)
+                    Note(`设置变量 ${id} 的${name} 为 ${val}`)
+                    matched = true
+                } else {
+                    Note(`删除变量 ${id} 的${name}`)
+                }
+            } else {
+                result.push(lines[i])
+            }
+        }
+        if (!matched && val) {
+            result.push(`${name} ${val}`)
+            Note(`添加变量 ${id} 的${name} 为 ${val}`)
+        }
+        SetVariable(id, result.join("\n"))
+    }
     //设置任务参数函数，第一个参数为变量名,第二个参数为变量值
     App.Core.Params.SetQuest = (id, val) => {
         let result = []

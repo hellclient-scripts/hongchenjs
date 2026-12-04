@@ -16,7 +16,10 @@ $.Module(function (App) {
     Quest.Intro = ""
     Quest.Help = ""
     Quest.GetReady = function (q, data) {
-        let d = SplitN(data, " ", 2)
+        let d = SplitN(data, "|", 2)
+        if (d.length < 2) {
+            d = SplitN(data, " ", 2)
+        }
         if (d.length == 0) {
             PrintSystem("错误的execute参数，应该为 #start execute ttg dazuo 1000")
         }

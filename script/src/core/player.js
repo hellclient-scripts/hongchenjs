@@ -247,6 +247,7 @@
     var matcherReborn = /^  转生次数：\s+(\S+)\s+转生灵魂：\s+(\d+)\s*$/
     var matcherBreakup = /^\s+任督二脉：\s+(×|○)\s+元婴出世：\s+(×|○)\s*$/
     var matcherDeath = /^\s+生死玄关：\s+(×|○)\s+转世重生：\s+(×|○)\s*$/
+    let matcherMaster = /  你是(.+)，天性(.+)，师父是(.+)。$/
     //响应score指令的计划
     var PlanOnScore = new App.Plan(App.Positions.Connect,
         function (task) {
@@ -269,6 +270,12 @@
                 App.Data.Player.Score["昵称"] = result[4] || ""
                 App.Data.Player.Score["名字"] = result[5]
                 App.Data.Player.Score["ID"] = result[6]
+                return true
+            })
+            task.AddTrigger(matcherMaster, function (trigger, result, event) {
+                App.Data.Player.Score["出生"] = result[1]
+                App.Data.Player.Score["天性"] = result[2]
+                App.Data.Player.Score["师父"] = result[3]
                 return true
             })
             task.AddTrigger(matcherScoreGender, function (trigger, result, event) {

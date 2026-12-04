@@ -32,7 +32,10 @@ $.Module(function (App) {
     Quest.Intro = ""
     Quest.Help = ""
     Quest.GetReady = function (q, data) {
-        let d = SplitN(data, " ", 2)
+        let d = SplitN(data, "|", 2)
+        if (d.length < 2) {
+            d = SplitN(data, " ", 2)
+        }
         if (d.length == 0) {
             PrintSystem("错误的try参数，应该为 #start try 2682 dazuo 1000")
         }

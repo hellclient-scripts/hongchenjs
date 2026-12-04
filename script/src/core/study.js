@@ -4,6 +4,20 @@
 
     App.Core.Study = {}
     App.Core.Study.Jiqu = {}
+    App.Core.Study.LastLian = 0
+    App.Core.Study.LastYanjiu = 0
+    App.Core.Study.UpdateLastLian = function () {
+        App.Core.Study.LastLian = $.Now()
+    }
+    App.Core.Study.UpdateLastYanjiu = function () {
+        App.Core.Study.LastYanjiu = $.Now()
+    }
+    App.Core.Study.JustLian = function () {
+        return $.Now() - App.Core.Study.LastLian < App.Core.Study.LianInterval
+    }
+    App.Core.Study.JustYanjiu = function () {
+        return $.Now() - App.Core.Study.LastYanjiu < App.Core.Study.YanjiuInterval
+    }
     App.Core.Study.Init = function () {
         App.Core.Study.Jiqu.Max = null
         App.Core.Study.Jiqu.Limit = 0
@@ -20,6 +34,8 @@
     // App.Params.LianMax = 50
     App.Core.Study.Learn = []
     App.Core.Study.LianMode = 0
+    App.Core.Study.LianInterval = 500
+    App.Core.Study.YanjiuInterval = 500
     App.Core.Study.Lian = []
     App.Core.Study.TeacherID = ""
     App.Core.Study.TeacherLoc = ""
@@ -112,7 +128,7 @@
                     if (this.After) { cmds.push(this.After) }
                     $.PushCommands(
                         $.To(loc),
-                        $.Function(() => { PlanStudy.Execute(); App.Next() }),
+                        $.Function(() => { App.Core.Study.UpdateLastYanjiu(); PlanStudy.Execute(); App.Next() }),
                         $.Do("yun regenerate"),
                         $.Do(cmds.join(";")),
                         $.Function(() => { $.RaiseStage("wait"); App.Next() }),
@@ -135,7 +151,7 @@
                     $.PushCommands(
                         $.To(loc),
                         $.Do("yun recover;yun regenerate"),
-                        $.Function(() => { PlanStudy.Execute(); App.Next() }),
+                        $.Function(() => { App.Core.Study.UpdateLastLian(); PlanStudy.Execute(); App.Next() }),
                         $.Do(cmds.join(";")),
                         $.Function(() => { $.RaiseStage("wait"); App.Next() }),
                         $.Do("hp"),
@@ -227,6 +243,7 @@
 
                 default:
                     PrintSystem("未知的学习指令 " + this.Type)
+                    NoteJSON(this)
                     return
             }
         }
@@ -259,6 +276,9 @@
 
             for (var limit of this.Limit) {
                 limit = limit.trim()
+                if (limit == "") {
+                    continue
+                }
                 if (!isNaN(limit)) {//数字limit直接限制
                     if (skill && skill["等级"] >= limit) {
                         return false
@@ -584,7 +604,7 @@
     App.Sender.RegisterAlias("#yanjiu", function (data) {
         if (!App.Core.Study.HitMinPot()) {
             let skill = App.Core.Study.FilterSkill()
-            if (skill && skill.Type == "yanjiu") {
+            if (skill && skill.Type == "yanjiu" && !App.Core.Study.JustYanjiu()) {
                 let times = data - 0
                 if (isNaN(times) || times <= 0) {
                     times = App.Params.YanjiuMax
@@ -594,6 +614,7 @@
                     if (skill.Before) { cmds.unshift(skill.Before) }
                     if (skill.After) { cmds.push(skill.After) }
                     App.Send(cmds.join("\n"))
+                    App.Core.Study.UpdateLastYanjiu()
                     App.Send("yun recover;yun regenerate;hp")
                 }
             }
@@ -602,7 +623,7 @@
     //注册#lian别名
     App.Sender.RegisterAlias("#lian", function () {
         let skill = App.Core.Study.FilterLian("lian")
-        if (skill) {
+        if (skill && !App.Core.Study.JustLian()) {
             var times = App.Params.LianMax
             var cmds = [`jifa ${skill.From} ${skill.SkillID}`, `lian ${skill.From} ${times}`]
             if (skill.Before) { cmds.unshift(skill.Before) }
@@ -612,6 +633,7 @@
                 cmds.push(jifacmd)
             }
             App.Send(cmds.join("\n"))
+            App.Core.Study.UpdateLastLian()
             App.Send("yun recover;yun regenerate;hp")
         }
     })
@@ -622,7 +644,7 @@
         let learned = false//防止发送多个hp
         if (!App.Core.Study.HitMinPot()) {
             skill = App.Core.Study.FilterSkill()
-            if (skill && skill.Type == "yanjiu") {
+            if (skill && skill.Type == "yanjiu" && !App.Core.Study.JustYanjiu()) {
                 let times = data - 0
                 if (isNaN(times) || times <= 0) {
                     times = App.Params.YanjiuMax
@@ -633,11 +655,12 @@
                     if (skill.Before) { cmds.unshift(skill.Before) }
                     if (skill.After) { cmds.push(skill.After) }
                     App.Send(cmds.join("\n"))
+                    App.Core.Study.UpdateLastYanjiu()
                 }
             }
         }
         skill = App.Core.Study.FilterLian("lian")
-        if (skill) {
+        if (skill && !App.Core.Study.JustLian()) {
             learned = true
             var times = App.Params.LianMax
             var cmds = [`jifa ${skill.From} ${skill.SkillID}`, `lian ${skill.From} ${times}`]
@@ -648,6 +671,7 @@
                 cmds.push(jifacmd)
             }
             App.Send(cmds.join("\n"))
+            App.Core.Study.UpdateLastLian()
         }
         if (learned) {
             App.Send("yun recover;yun regenerate")
@@ -727,7 +751,7 @@
             App.Next()
         }
     }
-    App.Core.Study.NeedJiqu=(max)=>{
+    App.Core.Study.NeedJiqu = (max) => {
         return max && max > 0 && App.Core.Study.Jiqu.Commands.length && App.Data.Player.HP["体会"] > max && App.Data.Player.HP["精气百分比"] > 70
     }
     App.Core.Study.CanJiqu = (withoutAutoLimit) => {

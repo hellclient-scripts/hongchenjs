@@ -13,10 +13,17 @@ $.Module(function (App) {
                 Note("退出游戏，准备重新连接")
                 App.Core.Connect.Next = (new Date()).getTime() + 32000
                 App.Send("quit")
-                App.Core.Connect.Callback = App.Next
+                App.Core.Connect.Callback = Relogin.Callback
             })
         )
         App.Next()
+    }
+    Relogin.Callback=function(){
+        $.PushCommands(
+            $.Do("hp;i"),
+            $.Sync(),
+        )
+        $.Next()
     }
     let Quest = App.Quests.NewQuest("relogin")
     Quest.Name = "重新登录"

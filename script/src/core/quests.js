@@ -172,11 +172,36 @@
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("tihui", function (data, target) {
         return App.Data.Player.HP["体会"] >= (data - 0)
     }))
+    //注册shen 条件
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("shen", function (data, target) {
+        return App.Data.Player.Score["正气"] >= (data - 0)
+    }))
+    //注册exp 条件
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("exp", function (data, target) {
+        return App.Data.Player.HP["经验"] >= (data - 0)
+    }))
+    //neilimax
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("neilimax", function (data, target) {
+        return App.Data.Player.HPM["内力上限"] >= (data - 0)
+    }))
+    //hpmax
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("hpmax", function (data, target) {
+        return App.Data.Player.HP["气血上限"] * 100 / (App.Data.Player.HP["气血百分比"] - 0) >= (data - 0)
+    }))
+    //hpper
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("hpper", function (data, target) {
+        return App.Data.Player.HP["气血百分比"] >= (data - 0)
+    }))
+    //jingper
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("jingper", function (data, target) {
+        return App.Data.Player.HP["精气百分比"] >= (data - 0)
+    }))
     //注册quest 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("quest", function (data, target) {
         let rq = App.Quests.Running
         return rq && rq.ID == data
     }))
+
     //注册full 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("full", function (data, target) {
         if (App.Params.FullTihui > 0 && (App.Data.Player.HP["体会"] >= App.Params.FullTihui || App.Data.Player.HP["体会"] >= App.Data.Player.HPM["体会上限"]) && App.Core.Study.CanJiqu()) {
@@ -196,6 +221,18 @@
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("yunsuck", function (data, target) {
         return (App.Data.Player.HPM["内力上限"] > App.Data.Player.HP["内力上限"]) && GetVariable("command").indexOf("yun suck") >= 0
     }))
+    //neilimax
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("neilimax", function (data, target) {
+        return App.Data.Player.HPM["内力上限"] >= (data - 0)
+    }))
+    //item
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("item", function (data, target) {
+        data=data.trim()
+        if (data==""){
+            return false
+        }
+        return App.Data.Item.List.FindByID(data).First()!==null || App.Data.Item.List.FindByName(data).First()!==null
+    }))
 
     //注册skill 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("skill", function (data, target) {
@@ -207,6 +244,20 @@
         }
         let level = params.length > 1 ? params[1] - 0 : 1
         return (App.Core.Player.GetSkillLevelByID(skill) || 0) >= level
+    }))
+    //注册skillfull 条件
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("skillfull", function (data, target) {
+        let skill = data.trim()
+        if (!skill) {
+            PrintSystem(`无效的skillfull条件 ${data}`)
+            return false
+        }
+        return App.Core.Player.GetSkillLevelByID(skill) >= App.Data.Player.HPM["当前等级"]
+    }))
+
+    //teacher 条件
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("teacher", function (data, target) {
+        return App.Data.Player.Score["师父"] == data
     }))
     //注册Cooldown 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("cooldown", function (data, target) {

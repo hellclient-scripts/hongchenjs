@@ -1,3 +1,8 @@
+2026/12/03
+* 任务条件加入teacher,exp,shen,skillfull,neilimax,hpmax,hpper,jingper,item
+* 优化#yanjiu #yanjiulian #lian 发送间隔
+* 加入xue,item任务
+* 加入#setvar ,#editvar.#reloadvar 别名
 2026/12/02
 * 加入 qilinku任务，可以混在任务列表中自动拿麒麟臂
 * 加入jinyangong任务，可以混在任务列表中自动拿金刚圈

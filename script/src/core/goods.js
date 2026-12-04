@@ -87,6 +87,12 @@
                             return
                         }
                         break
+                    case "#buyname"://购买
+                        if (App.Goods.GetGoodsByName(item.Data).length == 0) {
+                            Note("物品名 " + item.Data + " 未找到。")
+                            return
+                        }
+                        break
                     case "#qu"://从箱子里取
                         break
                     default:
@@ -134,6 +140,19 @@
                         return function () {
                             App.Commands.PushCommands(
                                 App.Goods.NewBuyCommand(item.Data),
+                                App.NewNobusyCommand(),
+                            )
+                            App.Next()
+                        }
+                    }
+                    break
+                case "#buyname":
+                    var count = App.Data.Item.List.FindByName(App.Goods.GetGoodsByName(item.Data)[0].Name).Sum()
+                    if (count < num) {
+
+                        return function () {
+                            App.Commands.PushCommands(
+                                App.Goods.NewBuyCommand(App.Goods.GetGoodsByName(item.Data)[0].Key),
                                 App.NewNobusyCommand(),
                             )
                             App.Next()
