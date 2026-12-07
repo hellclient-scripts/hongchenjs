@@ -173,7 +173,9 @@ $.Module(function (App) {
             Quest.Cooldown(660 * 1000)
             App.Quests.Reset()
             $.Insert(
+                $.Sync(),
                 $.Path(["rideto gc"]),
+                $.Sync(),
                 $.Function(() => {
                     App.Quests.Restart()
                 })
@@ -264,6 +266,7 @@ $.Module(function (App) {
                 break
             case LongDie:
                 App.PushCommands(
+                    $.Sync(),
                     $.Path(["rideto gc"]),
                     $.Sync(),
                     $.Rest(),

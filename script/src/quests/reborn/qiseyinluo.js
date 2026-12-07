@@ -7,7 +7,9 @@ $.Module(function (App) {
             task.AddTrigger(matcherTangFail, function (trigger, result, event) {
                 App.Quests.Reset()
                 $.Insert(
+                    $.Sync(),
                     $.Path(["rideto gc"]),
+                    $.Sync(),
                     $.Function(() => {
                         App.Quests.Restart()
                     })

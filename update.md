@@ -1,4 +1,4 @@
-2026/12/03
+2026/12/07
 * 任务条件加入teacher,exp,shen,skillfull,neilimax,hpmax,hpper,jingper,item
 * 优化#yanjiu #yanjiulian #lian 发送间隔
 * 加入xue,item任务

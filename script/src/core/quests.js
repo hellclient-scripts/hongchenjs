@@ -227,11 +227,11 @@
     }))
     //item
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("item", function (data, target) {
-        data=data.trim()
-        if (data==""){
+        data = data.trim()
+        if (data == "") {
             return false
         }
-        return App.Data.Item.List.FindByID(data).First()!==null || App.Data.Item.List.FindByName(data).First()!==null
+        return App.Data.Item.List.FindByID(data).First() !== null || App.Data.Item.List.FindByName(data).First() !== null
     }))
 
     //注册skill 条件
@@ -259,6 +259,11 @@
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("teacher", function (data, target) {
         return App.Data.Player.Score["师父"] == data
     }))
+    //family 条件
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("family", function (data, target) {
+        return App.Data.Player.Score["门派"] == data
+    }))
+
     //注册Cooldown 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("cooldown", function (data, target) {
         let params = SplitN(data.trim(), " ", 2)

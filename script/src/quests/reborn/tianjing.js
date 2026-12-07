@@ -8,7 +8,9 @@ $.Module(function (App) {
     Tianjing.Fail = function () {
         App.Quests.Reset()
         $.Insert(
+            $.Sync(),
             $.Path(["rideto gc"]),
+            $.Sync(),
             $.Function(() => {
                 App.Quests.Restart()
             })
