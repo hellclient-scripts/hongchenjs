@@ -344,6 +344,7 @@
     App.Proposals.Register("commonWithStudy", App.Proposals.NewProposalGroup("common", "study", "jiqu"))
     //注册通用带学习和放弃经验的准备组
     App.Proposals.Register("commonWithExp", App.Proposals.NewProposalGroup("common", "exp", "study", "jiqu"))
+    App.Proposals.Register("fangqi", App.Proposals.NewProposalGroup("common", "exp"))
     //注册准备指令
     App.UserQueue.UserQueue.RegisterCommand("#prepare", function (uq, data) {
         uq.Commands.Append(

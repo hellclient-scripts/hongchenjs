@@ -15,7 +15,7 @@ $.Module(function (App) {
         if (maxexp > 0 && App.Data.Player.HP["经验"] > maxexp) {
             return () => {
                 $.Insert(
-                    $.Prepare("exp")
+                    $.Prepare("fangqi")
                 )
                 $.Next()
             }

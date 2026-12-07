@@ -2,6 +2,7 @@ $.Module(function (App) {
     let actionModule = App.RequireModule("helllibjs/conditions/action.js")
 
     let Funquest = {}
+    Funquest.StartFrom = 0
     Funquest.Current = 0
     Funquest.Success = 0
     Funquest.Gifts = {}
@@ -37,6 +38,8 @@ $.Module(function (App) {
     let matcherLetterQuest2 = /^目前(.+)让你把回执交回给(.+)。$/
     //目前归二娘让你把一个包裹埋到长安城的关洛道去，再把那里的地形画下来交给他。
     let matcherMapQuest = /^目前(.+)让你把一个包裹埋到([^的]+)的(.+)去，再把那里的地形画下来交给他。$/
+    //你这一轮趣味任务是36分钟前开始做的。
+    let matcherStartFrom = /^你这一轮趣味任务是((\d+)小时)?(\d+)分钟前开始做的。$/
 
     let matcherSilver = /^目前(.+)让你付给他(.+)两白银换线索。$/
     let PlanFunquest = new App.Plan(App.Positions["Response"],
@@ -55,6 +58,10 @@ $.Module(function (App) {
                 Funquest.Data.Type = "code"
                 Funquest.Data.Publisher = result[1]
                 Funquest.Data.Object = result[2].trim()
+                return true
+            })
+            task.AddTrigger(matcherStartFrom, (tri, result) => {
+                Funquest.StartFrom = $.Now() - (parseInt(result[2] || 0) * 60 + parseInt(result[3])) * 60 * 1000
                 return true
             })
             task.AddTrigger(matcherClueQuest, (tri, result) => {
@@ -215,7 +222,11 @@ $.Module(function (App) {
             App.Sync()
         }, (result) => {
             if (result.Task.Data == "rest") {
-                Quest.Cooldown(4 * 60 * 60 * 1000)
+                let cooldown = 4 * 60 * 60 * 1000
+                if (Funquest.StartFrom > 0) {
+                    cooldown = $.Now() + 24 * 3600 * 1000 + 60 * 1000 - Funquest.StartFrom
+                }
+                Quest.Cooldown(cooldown)
                 App.Fail()
                 return
             }
@@ -532,7 +543,7 @@ $.Module(function (App) {
     }
     Funquest.SendNPCOption = (move, map) => {
         move.OnArrive = Funquest.SendNPCArrive
-        move.Option.CommandNotContains = ["cross", "jump ", "enter ", "qian ","dive "]
+        move.Option.CommandNotContains = ["cross", "jump ", "enter ", "qian ", "dive "]
     }
     Funquest.ResendNPC = () => {
         Note("NPC跟丢了")
