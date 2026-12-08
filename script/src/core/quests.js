@@ -254,6 +254,22 @@
         }
         return App.Core.Player.GetSkillLevelByID(skill) >= App.Data.Player.HPM["当前等级"]
     }))
+    //xiantian
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("jingper", function (data, target) {
+        let params = SplitN(data.trim(), " ", 2)
+        if (params.length < 2) {
+            return false
+        }
+        return App.Data.Player.HPG[params[0].trim()] && App.Data.Player.HPG[params[0].trim()]["先天"] >= (params[1] - 0)
+    }))
+    //houtian
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("houtian", function (data, target) {
+        let params = SplitN(data.trim(), " ", 2)
+        if (params.length < 2 || params[0].trim() == "") {
+            return false
+        }
+        return App.Data.Player.Score[params[0].trim()] >= (params[1] - 0)
+    }))
 
     //teacher 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("teacher", function (data, target) {

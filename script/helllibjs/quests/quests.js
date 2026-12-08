@@ -172,6 +172,10 @@
         IsStopped() {
             return this.Queue == null || this.Queue.length == 0
         }
+        Drop() {
+            this.Queue = []
+            this.Running = null
+        }
         StartRunningQuests(quests) {
             this.Data = {}
             this.StartAt = (new Date()).getTime()
