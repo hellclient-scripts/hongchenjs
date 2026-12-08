@@ -240,6 +240,7 @@
     App.BindEvent("core.score", App.Core.OnScore)
     var matcherScoreEnd = /^≡─+[^─]+─+─≡$/
     var matcherScoreMe = /^ 【(.+)】([^「」 ]+)(「(.+)」)?\s*(\S+)\((.+?)\)$/
+    var matcherAttributes = /^  膂力：\[\s*(\d+)\]\s+悟性：\[\s*(\d+)\]\s+根骨：\[\s*(\d+)\]\s+身法：\[\s*(\d+)\]$/
     var matcherScoreGender = /^  你是.+([男|女])性，.+年.+生。$/
     var matcherScoreBank = /^  你目前的存款：(.+)两黄金.*。$/
     var matcherScoreExp = /^  实战经验：\s+(\d+)\s+门派贡献：\s+(\d+)$/
@@ -271,6 +272,13 @@
                 App.Data.Player.Score["昵称"] = result[4] || ""
                 App.Data.Player.Score["名字"] = result[5]
                 App.Data.Player.Score["ID"] = result[6]
+                return true
+            })
+            task.AddTrigger(matcherAttributes, function (trigger, result, event) {
+                App.Data.Player.Score["膂力"] = result[1] - 0
+                App.Data.Player.Score["悟性"] = result[2] - 0
+                App.Data.Player.Score["根骨"] = result[3] - 0
+                App.Data.Player.Score["身法"] = result[4] - 0
                 return true
             })
             task.AddTrigger(matcherMaster, function (trigger, result, event) {
