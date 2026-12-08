@@ -1,5 +1,5 @@
 HMM1.0>UTF8
-Info>红尘MUD地图|1796029687|
+Info>红尘MUD地图|1796710513|
 Room>100|柳园||||w,113,,1|
 Room>1007|小树林||||s,1008,,1|
 Room>1008|小树林||||s,1009,,1;n,1007,,1|
@@ -1300,7 +1300,7 @@ Room>4329|静室||||s,4299,,1|
 Room>4330|练武场||||w,4305,,1|
 Room>4331|防具房||||n,4297,,1|
 Room>4332|碎石小路||||w,4310,,1;eu,4333,,1|
-Room>4333|后山||||wd,4332,,1|
+Room>4333|后山||||wd,4332,,1;sd,tangmen-shandao,,1;eu,tangmen-shandao8,,1;nd,tangmen-shandao6,,1|
 Room>4334|书房||||e,4300,,1|
 Room>4335|宝窝小院||||open door\&n,4336,,2|
 Room>4336|宝窝小屋||||open door\&s,4335,,2|
@@ -1562,6 +1562,26 @@ Room>995|舍身崖壁||||e,996,,1|
 Room>996|深潭|||||
 Room>997|深潭|||||
 Room>998|深潭|||||
+Room>move-dahai|大海||||#brokenroom wait,4146,,40|
+Room>move-dahai2|大海||||wait,4136,,1|
+Room>move-dahai3|大海||||wait,4133,,50|
+Room>move-dahai4|大海||||#brokenroom wait,4146,,1|
+Room>tangmen-ctgs|参天古树||||climb down,tangmen-lxy,,1;#brokenroom climb up,tangmen-ctgs2,,1|
+Room>tangmen-ctgs2|参天古树||||#brokenroom climb down,tangmen-ctgs,,1;#brokenroom climb up,tangmen-ctgs3,,1|
+Room>tangmen-ctgs3|参天古树||||#brokenroom climb down,tangmen-ctgs2,,1;#brokenroom climb up,tangmen-shuding,,1|
+Room>tangmen-lxy|裂星崖||||sd,tangmen-shandao11,,1;#brokenroom climb shu,tangmen-ctgs,,1|
+Room>tangmen-shandao|山道||||nu,4333,,1;se,tangmen-shandao2,,1|
+Room>tangmen-shandao10|山道||||sw,tangmen-shandao7,,1;nu,tangmen-shandao11,,1|
+Room>tangmen-shandao11|山道||||sd,tangmen-shandao10,,1;nu,tangmen-lxy,,1|
+Room>tangmen-shandao2|山道||||nw,tangmen-shandao,,1;ne,tangmen-shandao3,,1;nu,tangmen-shandao7,,1|
+Room>tangmen-shandao3|山道||||sw,tangmen-shandao2,,1;nu,tangmen-shandao4,,1|
+Room>tangmen-shandao4|山道||||sd,tangmen-shandao3,,1;nw,tangmen-shandao5,,1|
+Room>tangmen-shandao5|山道||||se,tangmen-shandao4,,1;sw,tangmen-shandao6,,1|
+Room>tangmen-shandao6|山道||||ne,tangmen-shandao5,,1;su,4333,,1|
+Room>tangmen-shandao7|山道||||sd,tangmen-shandao2,,1;wd,tangmen-shandao9,,1;ne,tangmen-shandao10,,1|
+Room>tangmen-shandao8|山道||||wd,4333,,1;ne,tangmen-shandao9,,1|
+Room>tangmen-shandao9|山道||||sw,tangmen-shandao8,,1;eu,tangmen-shandao7,,1|
+Room>tangmen-shuding|树顶||||#brokenroom climb down,tangmen-ctgs3,,1|
 Room>yuenv-hszj|后山竹径||||s,yuenv-zhengdian,,1;w,yuenv-zhuwu,yn^,1;n,yuenv-nlsc,,1|
 Room>yuenv-nlsc|南林深处||||s,yuenv-hszj,,1|
 Room>yuenv-ynjp|越女剑派||||s,yuenv-zhulin,,1;n,yuenv-ywc,,1|
@@ -3297,7 +3317,7 @@ Room>4131|泉州北门|泉州城||室外=|s,4164,,1;n,1308,,1|
 Room>4132|茶亭|泉州城||室外=|w,4154,,1|
 Room>4133|赤嵌城|泉州城||室外=|n,4139,,1;eu,4156,,1;s,4134,,1;enter zhou,4146,,1|
 Room>4134|打狗港|泉州城||室外=|n,4133,,1|
-Room>4136|海港|泉州城||室外=|w,4164,,1;enter chuan,4146,,50|
+Room>4136|海港|泉州城||室外=|w,4164,,1;#brokenroom enter chuan,move-dahai,,1|
 Room>4137|嘉兴城|泉州城||室外=|e,4143,,1;s,4140,,1;w,4152,,1|
 Room>4138|嘉兴海港|泉州城||室外=|w,4143,,1;ask lao chuanfu about 出海\&give 1 gold to chuanfu,1628,,30|
 Room>4139|鸡笼港|泉州城||室外=|s,4133,,1|
@@ -3307,7 +3327,7 @@ Room>4142|马厩|泉州城||室外=;safe=|ne,4140,,1;goto hangzhou,2724,,20;goto
 Room>4143|嘉兴南湖|泉州城||室外=|e,4138,,1;w,4137,,1;s,4157,,1;se,4144,,1|
 Room>4144|嘉兴南湖|泉州城||室外=|nw,4143,,1;s,4161,,1|
 Room>4145|泉州南门|泉州城||室外=|n,4164,,1|
-Room>4146|澎湖岛|泉州城||室外=|enter zhou,4133,,50;enter chuan,4136,,50|
+Room>4146|澎湖岛|泉州城||室外=|#brokenroom enter zhou,move-dahai3,,1;#brokenroom enter chuan,move-dahai2,,1|
 Room>4151|山路|泉州城||室外=|nw,4034,,1;s,4152,,1|
 Room>4152|山路|泉州城||室外=|e,4137,,1;w,1029,,1;s,4153,,1;n,4151,,1|
 Room>4153|山路|泉州城||室外=|e,4154,,1;n,4152,,1|

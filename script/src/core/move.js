@@ -39,6 +39,10 @@
     App.Sender.RegisterAlias("#tryorfail", function (data) {
         App.Send(data)
     })
+    App.Sender.RegisterAlias("#brokenroom", function (data) {
+        App.Send(data)
+    })
+
     //移动模块切换指令
     App.Map.OnModeChange = (map, old, mode) => {
         if (mode == "locate") {

@@ -10,10 +10,6 @@
         }
         natures[line] = true
     })
-    var noexitrooms = {};
-    App.LoadLines("data/noexitrooms.txt").forEach(data => {
-        noexitrooms[data] = true
-    })
     App.Core.RoomsByName = {}
     App.Core.Room.Desc = []
     App.Core.Room.MaxDescLines = 10
@@ -49,11 +45,18 @@
         if (event.Context.Get("roomid") != null) {
             App.Core.Room.Current.ID = event.Context.Get("roomid")
         }
+        if (App.Map.Move) {
+            let step = App.Map.Move.GetLastStep()
+            if (step && step.Command.startsWith("#brokenroom ")) {
+                App.Core.Room.Current.WithData("core.brokenroom", true)
+                App.Echo("core.room.brokenroom")
+            }
+        }
     }
     App.BindEvent("core.roomname", App.Core.Room.OnName)
     App.Core.Room.OnDesc = function (event) {
         if (App.Core.Room.DescStart && App.Core.Room.Desc.length <= App.Core.Room.MaxDescLines) {
-            if (noexitrooms[App.Core.Room.Current.Name]) {
+            if ( App.Core.Room.Current.Data["core.brokenroom"] == true) {
                 App.Core.Room.OnExit(event, true)
                 return
             }
@@ -63,7 +66,7 @@
     App.BindEvent("line", App.Core.Room.OnDesc)
     reExit = /[a-z]+/g
     //响应房间出口
-    App.Core.Room.OnExit = function (event, noexit) {
+    App.Core.Room.OnExit = function (event, broken) {
         App.Core.Room.DescStart = false
         var rawdesc = App.Core.Room.Desc
         App.Core.Room.Desc = []
@@ -81,7 +84,7 @@
         }
         event.Context.Propose(function () {
             let result = []
-            if (!noexit) {
+            if (!broken) {
                 result = [...event.Data.Wildcards[1].matchAll(reExit)].map(data => data[0]).sort()
             } else {
                 Note("此房间无出口描述。")
@@ -98,6 +101,7 @@
     //处理得到出口之后的信息(npc和道具列表)的计划
     var PlanOnExit = new App.Plan(App.Positions.Connect,
         function (task) {
+            let broken = App.Core.Room.Current.Data["core.brokenroom"] == true
             task.AddTrigger(matcherOnObj, function (trigger, result, event) {
                 let item = new objectModule.Object(result[4], result[5], App.History.CurrentOutput).
                     WithParam("身份", result[2]).
@@ -123,8 +127,18 @@
                 event.Context.Set("core.room.onobject", true)
                 return true
             })
+            task.AddCatcher("core.echo.core.room.brokenroom", function () {
+                Note("不完整房间")
+                if (broken) {
+                    return false
+                }
+                return true
+            })
 
             task.AddCatcher("line", function (catcher, event) {
+                if (broken) {
+                    return true
+                }
                 let output = event.Data.Output
                 if (output.length > 2 && output.startsWith("  ") && output[2] != " ") {
                     return true
