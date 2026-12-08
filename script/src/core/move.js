@@ -15,6 +15,39 @@
         }
         return locate.MoveNext(move, map)
     }
+    App.Map.BeforeLocateSnap = null
+    let PlanTryRide = new App.Plan(
+        App.Positions["Response"],
+        (task) => {
+            task.AddCatcher("core.roomentry", () => {
+                App.Map.Room.ID = $.RID("gc")
+                return true
+            })
+            App.Send("set brief")
+            App.Send(GetVariable("cmd_ride"))
+            App.Send("whistle")
+            App.Send(GetVariable("cmd_ride"))
+            App.Send("rideto gc")
+            App.Sync()
+        },
+        (result) => {
+            App.Map.Rollback(App.Map.BeforeLocateSnap)
+            App.Map.Retry()
+        }
+    )
+    App.Map.Movement.TryRide = (move, map) => {
+        App.Map.BeforeLocateSnap = App.Map.Snap()
+        move.Data["core.move.triedride"] = true
+        PlanTryRide.Execute()
+
+    }
+    App.Map.Movement.BeforeLocate = (move, map) => {
+        if (move.Data["core.move.triedride"] == true || GetVariable("cmd_ride") == "") {
+            return null
+        }
+        return App.Map.Movement.TryRide
+    }
+
     App.Map.Movement.CheckRoomCmd = "#checkroom"
     App.Look = () => {
         App.Map.Room.Keep = true

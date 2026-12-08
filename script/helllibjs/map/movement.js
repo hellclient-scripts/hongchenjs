@@ -25,7 +25,9 @@
     module.DefaultLocateNext = (move, map, locate) => {
         return locate.MoveNext(move, map)
     }
-
+    module.BeforeLocate = (move, map) => {
+        return null
+    }
     let dfsModule = App.RequireModule("helllibjs/map/dfs.js")
     class Locate {
         DFS = null
@@ -53,6 +55,10 @@
             return true
         }
         Next(move, map) {
+            let hook = module.BeforeLocate(move, map)
+            if (hook != null) {
+                return hook
+            }
             return this.LocateNext(move, map, this)
         }
         MoveNext(move, map) {

@@ -368,6 +368,7 @@
                 let snap = new Snap()
                 snap.Move = this.Move
                 this.Move = null
+                App.Map.Position.StartNewTerm()
                 snap.Term = this.MovePosition.Snap()
                 this.OnMoveDiscard(this.Move, this)
                 return snap
