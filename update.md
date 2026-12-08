@@ -1,3 +1,6 @@
+2026/12/08
+* 加入唐门后山地图，canwu xing 和canwu yun 的位置为tangmen-shuding
+* 任务条件加入 xiantian,houtian
 2026/12/07
 * 任务条件加入teacher,exp,shen,skillfull,neilimax,hpmax,hpper,jingper,item
 * 优化#yanjiu #yanjiulian #lian 发送间隔

@@ -279,7 +279,10 @@
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("family", function (data, target) {
         return App.Data.Player.Score["门派"] == data
     }))
-
+    //character 条件
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("character", function (data, target) {
+        return App.Data.Player.Score["天性"] == data.trim()
+    }))
     //注册Cooldown 条件
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("cooldown", function (data, target) {
         let params = SplitN(data.trim(), " ", 2)
