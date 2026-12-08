@@ -8,6 +8,7 @@
     App.Data.Player = {
         NoForce: true,
         HP: {},
+        HPG: {},
         HPM: {},
         Special: {},
         Score: {},
@@ -551,6 +552,36 @@
             task.AddTimer(5000)
         })
     App.BindEvent("core.chaforce", App.Core.OnChaForce)
+    //处理hp -g信息
+    App.Core.OnHPG = function (event) {
+        event.Context.Propose(function () {
+            App.Data.Player.HPG = {}
+            PlanOnHPG.Execute()
+        })
+    }
+    //【 种 类 】 『初始』 『先天』 『成功』 『失败』 『故事』 『刺青』 『前四穴』『后四穴』
+    //【 身 法 】  [ 20]    [ 20]    [  0]    [  0]    [  0]    [  0]    [  0]    [  0]
+    let matcherHPG = /^【([^【】]+)】\s*\[\s*(\d+)\]\s*\[\s*(\d+)\]\s*\[\s*(\d+)\]\s*\[\s*(\d+)\]\s*\[\s*(\d+)\]\s*\[\s*(\d+)\]\s*\[\s*(\d+)\]\s*\[\s*(\d+)\]$/
+    var PlanOnHPG = new App.Plan(App.Positions.Connect,
+        function (task) {
+            task.AddTrigger(matcherHPG, function (trigger, result, event) {
+                let attribute = result[1].replaceAll(" ", "")
+                App.Data.Player.HPG[attribute] = {
+                    "种类": attribute,
+                    "初始": result[2] - 0,
+                    "先天": result[3] - 0,
+                    "成功": result[4] - 0,
+                    "失败": result[5] - 0,
+                    "故事": result[6] - 0,
+                    "刺青": result[7] - 0,
+                    "前四穴": result[8] - 0,
+                    "后四穴": result[9] - 0,
+                }
+                return attribute != "身法"
+            })
+            task.AddTimer(5000)
+        })
+    App.BindEvent("core.hpg", App.Core.OnHPG)
     //处理hp -m信息
     App.Core.OnHPM = function (event) {
         event.Context.Propose(function () {

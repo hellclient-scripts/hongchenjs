@@ -827,6 +827,38 @@ Timers = []
   Inverse = false
   Italic = false
   Variable = ""
+  
+[[Triggers]]
+  ID = "d1h4362qfke8e5733tr7ii2"
+  Name = "core.hpg"
+  Enabled = true
+  Match = "你目前的天赋属性如下："
+  Send = ""
+  ColourChangeType = 0
+  Colour = 0
+  Wildcard = 0
+  SoundFileName = ""
+  SoundIfInactive = false
+  Script = "App.LineEvent('core.hpg')"
+  SendTo = 0
+  Sequence = 100
+  ExpandVariables = false
+  Temporary = false
+  OneShot = false
+  Regexp = true
+  Repeat = false
+  MultiLine = false
+  LinesToMatch = 0
+  WildcardLowerCase = false
+  Group = "event"
+  IgnoreCase = false
+  KeepEvaluating = true
+  OmitFromLog = false
+  OmitFromOutput = false
+  Inverse = false
+  Italic = false
+  Variable = ""
+
 
 [[Triggers]]
   ID = "d1h436g825u6h1733tr7vr"
