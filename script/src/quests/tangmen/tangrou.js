@@ -15,7 +15,16 @@ $.Module(function (App) {
         "4257",
         "4255"
     ]
+    var ZhaoRooms = {
+        "唐家铺子": "4264",
+        "唐门酒楼": "4262",
+        "客店": "4257",
+        "药铺": "4266",
+        "兵器铺": "4267",
+        "唐氏钱庄": "4273",
+    }
     TangRou.NeedSearch = false;
+    TangRou.ZhuaRoom=""
     TangRou.Remain = []
     TangRou.Start = () => {
         $.PushCommands(
@@ -46,6 +55,15 @@ $.Module(function (App) {
                 TangRou.Start();
                 return
             }
+            if (App.Data.Ask.Answers[0].Line == "唐柔哼了一声。") {
+                $.RaiseStage("wait")
+                $.Insert(
+                    $.Wait(10000),
+                    $.Do("halt"),
+                )
+                App.Next()
+                return;
+            }
         }
         App.Fail()
     }
@@ -60,10 +78,11 @@ $.Module(function (App) {
         TangRou.Remain = AllRooms.slice()
         TangRou.Next()
     }
-    TangRou.Zhao = () => {
+    TangRou.Zhao = (id) => {
         TangRou.Remain = []
+        TangRou.ZhuaRoom = id || "4262"
         App.PushCommands(
-            $.To("4262"),
+            $.To(TangRou.ZhuaRoom),
             $.Plan(PlanZhao),
         )
         $.Next()
@@ -93,18 +112,20 @@ $.Module(function (App) {
     let Quest = App.Quests.NewQuest("tangrou")
     let matcher1 = /^...说道：找我，你算找对了，不瞒你说吧！我刚被蚊子叮过，你说我会不会知道啊！$/
     let matcher3 = "话音刚落，一个纵身没有影了！"
-    let matcher2 = /^你去.+找找啊！$/;
+    let matcher2 = /^你去(.+)找找啊！$/;
     let PlanXunwen = new App.Plan(
         App.Positions["Response"],
         function (task) {
             task.Data = {}
+            task.Data.Room = ""
             task.Data.Mode = 0
             task.AddTrigger(matcher1, function () {
                 task.Data.Mode = 1
                 return true
             })
-            task.AddTrigger(matcher2, function () {
+            task.AddTrigger(matcher2, function (tri, result) {
                 task.Data.Mode = 2
+                task.Data.Room = result[1]
                 return true
             })
             task.AddTrigger(matcher3, function () {
@@ -122,7 +143,7 @@ $.Module(function (App) {
                     TangRou.Xunwen()
                     return;
                 case 2:
-                    TangRou.Zhao()
+                    TangRou.Zhao(ZhaoRooms[result.Task.Data.Room])
                     return;
                 case 3:
                     TangRou.Search()
@@ -156,7 +177,7 @@ $.Module(function (App) {
     TangRou.Zhua = function () {
         $.Insert(
             $.Prepare(),
-            $.To("4262"),
+            $.To(TangRou.ZhuaRoom),
             $.Plan(PlanZhua)
         )
         $.Next()

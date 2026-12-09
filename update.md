@@ -1,4 +1,5 @@
 2026/12/08
+* 修正眼力任务
 * 加入唐门后山地图，canwu xing 和canwu yun 的位置为tangmen-shuding
 * 任务条件加入 xiantian,houtian
 2026/12/07
