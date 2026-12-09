@@ -1,5 +1,7 @@
 2026/12/08
+* 加入#eat85 别名，吃动吃丹吃满，悟性要大于15才会吃。
 * 修正眼力任务
+* 失去位置时尝试rideto gc
 * 加入唐门后山地图，canwu xing 和canwu yun 的位置为tangmen-shuding
 * 任务条件加入 xiantian,houtian
 2026/12/07

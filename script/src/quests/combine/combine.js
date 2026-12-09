@@ -70,7 +70,7 @@ $.Module(function (App) {
             if (partitem == null) {
                 Note(`道具不足`)
                 Combine.Fail = true
-                App.Next()
+                App.Fail()
                 return
             }
             parts.push(partitem)

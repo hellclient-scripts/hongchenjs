@@ -32,6 +32,7 @@
     App.Include("src/quests/fuse/fuse.js")
     App.Include("src/quests/san/san.js")
     App.Include("src/quests/combine/combine.js")
+    App.Include("src/quests/combine/eat85.js")
     App.Include("src/quests/job/zhonghua.js")
     App.Include("src/quests/changanjob/changanjob.js")
     App.Include("src/quests/funquest/funquest.js")
