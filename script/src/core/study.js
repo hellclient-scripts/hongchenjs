@@ -80,6 +80,8 @@
             this.Loc = data[4] ? data[4] : ""
             this.Before = data[5] ? data[5] : ""
             this.After = data[6] ? data[6] : ""
+            this.ExpSkip = this.Limit.find((e) => e == "expskip") !== undefined
+            this.ExpNoSkip = this.Limit.find((e) => e == "expnoskip") !== undefined
         }
         //当前学习的介绍
         Intro() {
@@ -255,8 +257,10 @@
         Check() {
             let skill = App.Data.Player.Skills[this.SkillID]
             if (skill) {
-                if (skill["受限经验"] && skill["等级"] >= (App.Data.Player.HPM["当前等级"])) {
-                    return false
+                if (!this.ExpSkip) {
+                    if ((this.ExpNoSkip || skill["受限经验"]) && skill["等级"] >= (App.Data.Player.HPM["当前等级"])) {
+                        return false
+                    }
                 }
             }
             if (this.Type == "yanjiu") {
