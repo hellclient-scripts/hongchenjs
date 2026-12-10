@@ -56,5 +56,6 @@
     App.NamedParams.AddNumber("FullPot", 0).WithName("Full的潜能").WithDesc("潜能超过多少进入Full状态，小于等于0不会进入Full")
     App.NamedParams.AddNumber("LogDetail", 0).WithName("日志详细程度").WithDesc("日志详细程度，0为不记录详情，大于0为记录的行数")
     App.NamedParams.AddNumber("MinGongxian", 2000).WithName("最小贡献").WithDesc("最小贡献值，低于此值不会兑换#home2物品")
+    App.NamedParams.AddString("ExpSkipSkill", "auto").WithName("放弃技能时或略的技能").WithDesc("逗号分隔，+号开头为强制计算，如 force,+literate 默认auto,no为不调整")
 
 })()

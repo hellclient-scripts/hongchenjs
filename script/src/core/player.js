@@ -3,6 +3,8 @@
     App.Core.Player = {}
     App.Core.Player.BasicSkills = {}
     App.Core.Player.KnowledgeSkills = {}
+    App.Core.Player.LimitSkills = {}
+    App.Core.Player.NotLimitSkills = {}
     Note("加载门派信息 /data/familylist.txt")
     App.Core.Player.FamilyList = App.LoadLines("data/familylist.txt", ",")
     App.Data.Player = {
@@ -17,6 +19,37 @@
         Bei: {},
         InDoubleTime: false
     }
+    App.Core.Player.Load = () => {
+        App.Core.Player.LimitSkills = {}
+        App.Core.Player.NotLimitSkills = {}
+        let data = App.Params.ExpSkipSkill
+        if (data.trim() == "no") {
+            return
+        } if (data.trim() == "auto") {
+            if (App.Core.Weapon.Touch) {
+                Note("有10lv,忽略force的经验限制")
+                App.Core.Player.NotLimitSkills["force"] = true
+            } else {
+                Note("无忽略经验技能")
+            }
+        } else {
+            data.split(",").forEach(skill => {
+                skill = skill.trim()
+                let limit = !skill.startsWith("+")
+                if (limit) {
+                    skill = skill.substring(1).limit()
+                }
+                if (skill) {
+                    if (limit) {
+                        App.Core.Player.LimitSkills[skill] = true
+                    } else {
+                        App.Core.Player.NotLimitSkills[skill] = true
+                    }
+                }
+            })
+        }
+    }
+    App.BindEvent("core.inited", App.Core.Player.Load)
     Note("加载基本技能 /data/skills/base.txt")
     App.LoadLines("data/skills/base.txt", ",").forEach(data => {
         switch (data[1]) {
@@ -356,7 +389,7 @@
             if (except.includes(skill.ID)) {
                 continue
             }
-            if (skill["受限经验"]) {
+            if (App.Core.Player.LimitSkills[skill["ID"]] || (!App.Core.Player.NotLimitSkills[skill["ID"]] && skill["受限经验"])) {
                 if (skill["等级"] > max) {
                     max = skill["等级"]
                     maxskill = skill

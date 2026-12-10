@@ -58,6 +58,7 @@
     App.Include("src/core/timeslice.js")
     App.Include("src/core/analytics.js")
     App.Include("src/core/reborn.js")
+    App.RaiseEvent(new App.Event("core.inited"))
     App.Core.Params.Load()
 
 })(App)
