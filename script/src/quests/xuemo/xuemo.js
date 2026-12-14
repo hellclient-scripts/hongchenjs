@@ -11,6 +11,13 @@ $.Module(function (App) {
         "枯骨坑": true,
         "乱坟岗": true,
     }
+    Xuemo.NoSearchRoom = ["mazemap-7-0", "mazemap-7-7"]
+    Xuemo.NoSearch = (move, map) => {
+        Xuemo.NoSearchRoom.forEach((r) => {
+            map.Context.Blacklist[r] = true
+        })
+    }
+    Xuemo.Reconnecting = false
     Xuemo.All = 0
     Xuemo.Success = 0
     Xuemo.Gifts = {}
@@ -188,6 +195,7 @@ $.Module(function (App) {
             Finish: false,
 
         }
+        Xuemo.Reconnecting = false
         PlanQuest.Execute()
         Xuemo.Enter()
     }
@@ -239,6 +247,8 @@ $.Module(function (App) {
         $.Next()
     }
     Xuemo.AddApth = () => {
+        Xuemo.Data.聚灵法阵 = "mazemap-4-3"
+        Xuemo.Data.荒庙 = "mazemap-0-7"
         App.Core.Fuben.Current.AddPath($.RID("fuben-xuemo-entry2"), App.Core.Fuben.Current.Landmark["entry"], "s")
         App.Core.Fuben.Current.AddPath(App.Core.Fuben.Current.Landmark["entry"], $.RID("fuben-xuemo-entry2"), "n")
         App.Core.Fuben.Current.AddPath($.RID("fuben-xuemo-exit"), App.Core.Fuben.Current.Landmark["exit"], "n")
@@ -313,14 +323,22 @@ $.Module(function (App) {
             Xuemo.LastRoom = App.Map.Room.ID
             Xuemo.Data.LastCombatRoom = App.Map.Room.ID
         }
-        $.Insert(
-            $.Wait(1000),
-            $.Function(() => {
-                Xuemo.Reconnect(Xuemo.Connect)
-            }))
-        $.Next()
+        if (Xuemo.NeedReconnect()) {
+
+            $.Insert(
+                $.Wait(1000),
+                $.Function(() => {
+                    Xuemo.Reconnect(Xuemo.Connect)
+                }))
+            $.Next()
+            return
+        }
+        Xuemo.TryKillAll()
     }
     Xuemo.OnMoveBlocker = function (name) {
+        if (!Xuemo.NeedReconnect()) {
+            return
+        }
         Xuemo.Snap = App.Map.Snap()
         Xuemo.LastRoom = App.Map.Room.ID
         Xuemo.Data.LastCombatRoom = App.Map.Room.ID
@@ -333,15 +351,21 @@ $.Module(function (App) {
         App.Map.Rollback(Xuemo.Snap)
         App.Map.Resend(0)
     }
+    Xuemo.NeedReconnect = () => {
+        return App.QuestParams["xuemonoreconnect"] == 0
+    }
     Xuemo.Reconnect = (callback) => {
+        if (Xuemo.Reconnecting) { return }
         Xuemo.LastRoom = App.Map.Room.ID
         Xuemo.OnConnect = callback
+        Xuemo.Reconnecting = true
         App.Reconnect(1000, Xuemo.Connect0)
     }
     Xuemo.Connect0 = () => {
         App.Reconnect(1000, Xuemo.OnConnect ? Xuemo.Connect1 : null)
     }
     Xuemo.Connect1 = () => {
+        Xuemo.Reconnecting = false
         let callback = Xuemo.OnConnect
         Xuemo.OnConnect = null
         App.Insert(
@@ -367,6 +391,24 @@ $.Module(function (App) {
             $.Function(Xuemo.TryKill)
         )
         $.Next()
+    }
+    Xuemo.TryKillAll = () => {
+        let cmd = []
+        App.Map.Room.Data.Objects.Items.forEach(obj => {
+            cmd.push(`kill ${obj.IDLower}`)
+        });
+        if (App.Map.Room.Name == "荒庙") {
+            cmd.push(`kill xin wu`)
+        }
+        killcmd = cmd.join("\n")
+
+        App.Commands.Insert(
+            App.NewKillCommand("", App.NewCombat("xuemo").WithCommand(killcmd).WithTags(`step-${Xuemo.Data.Step}`).WithKillInGroup(true)),
+            $.Do("i"),
+            $.Rest(),
+            $.Function(Xuemo.AfterKill),
+        );
+        App.Next()
     }
     Xuemo.TryKill = () => {
         let killcmd = Xuemo.CheckKill()
@@ -464,8 +506,12 @@ $.Module(function (App) {
             return
         }
         Xuemo.Data.巫妖 = true
-        App.Map.Rollback(Xuemo.Data.Snap)
-        App.Map.FinishMove()
+        if (Xuemo.Data.Snap) {
+            App.Map.Rollback(Xuemo.Data.Snap)
+            App.Map.FinishMove()
+        } else {
+            App.Next()
+        }
     }
     Xuemo.KillSkeletonLich0 = () => {
         if (App.Map.Room.ID) {
@@ -533,7 +579,6 @@ $.Module(function (App) {
         App.Next()
     }
     Xuemo.AfterKillSkeletonLich = () => {
-        $.Insert($.Function(Xuemo.AfterKillSkeletonLich2))
         if (App.Map.Room.Name != "聚灵法阵") {
             $.Insert(
                 $.Function(App.Core.Fuben.LoadMazeMap),
@@ -545,6 +590,8 @@ $.Module(function (App) {
                 $.To(Xuemo.Data.聚灵法阵, App.Core.Fuben.InFuben, Xuemo.MoveData),
                 $.Function(Xuemo.KillSkeletonLich0),
             )
+        } else {
+            $.Insert($.Function(Xuemo.AfterKillSkeletonLich2))
         }
         $.Next()
     }
@@ -562,8 +609,9 @@ $.Module(function (App) {
         App.Next()
 
     }
-    Xuemo.CheckKill = function () {
+    Xuemo.CheckKill = function (killall) {
         let objs = App.Map.Room.Data.Objects.ExcludeID("Corpse")
+        let cmds = []
         switch (Xuemo.Data.Step) {
             case 1:
                 if (Xuemo.Data.僵尸 == false && objs.FindByName("僵尸").First()) {
@@ -675,7 +723,7 @@ $.Module(function (App) {
         $.RaiseStage("prepare")
         $.Sync(),
             $.PushCommands(
-                $.Rooms(App.Core.Fuben.Current.Rooms, App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData),
+                $.Rooms(App.Core.Fuben.Current.Rooms, App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData, Xuemo.NoSearch),
                 $.To("fuben-xuemo-entry", App.Core.Fuben.InFuben, Xuemo.MoveData, Xuemo.MoveData),
                 $.Function(() => {
                     if (Xuemo.Data.Step == 4) {
@@ -686,7 +734,22 @@ $.Module(function (App) {
                 })
             )
         $.Next()
+    }
+    Xuemo.KillXinWu = () => {
+        $.RaiseStage("prepare")
+        $.Sync(),
+            $.PushCommands(
+                $.To(Xuemo.Data.荒庙, App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData),
+                $.To("fuben-xuemo-entry", App.Core.Fuben.InFuben, Xuemo.MoveData, Xuemo.MoveData),
+                $.Function(() => {
+                    if (Xuemo.Data.Step == 4) {
+                        App.Send("give all to ding yi")
+                    }
+                    PlanReport.Execute()
 
+                })
+            )
+        $.Next()
     }
     //Report给丁一作下一步的计划
     let PlanReport = new App.Plan(
@@ -740,6 +803,10 @@ $.Module(function (App) {
                 }
                 if (Xuemo.Data.Step == 7) {
                     Xuemo.KillDingyi()
+                    return
+                }
+                if (Xuemo.Data.Step == 3) {
+                    Xuemo.KillXinWu()
                     return
                 }
                 Note("开始杀")

@@ -188,6 +188,10 @@
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("hpmax", function (data, target) {
         return App.Data.Player.HP["气血上限"] * 100 / (App.Data.Player.HP["气血百分比"] - 0) >= (data - 0)
     }))
+    //ride
+    App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("ride", function (data, target) {
+        return GetVariable("cmd_ride").trim() != ""
+    }))
     //hpper
     App.Quests.Conditions.RegisterMatcher(App.Quests.Conditions.NewMatcher("hpper", function (data, target) {
         return App.Data.Player.HP["气血百分比"] >= (data - 0)

@@ -200,6 +200,7 @@
     //加载副本地图
     App.Core.Fuben.LoadMazeMap = () => {
         App.Commands.PushCommands(
+            $.Nobusy(),
             App.Commands.NewPlanCommand(PlanMazeMap)
         )
         App.Next()

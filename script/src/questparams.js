@@ -18,8 +18,8 @@
     App.QuestNamedParams.AddNumber("chujiancancelat", -1).WithName("锄奸放弃经验").WithDesc("大于等于0,会在上次经验超过该值时放弃")
     App.QuestNamedParams.AddNumber("chujiannohitfor", 5).WithName("锄奸打不中放弃").WithDesc("锄奸多少秒没命中就取消，默认5秒，小于等于0不会取消")
     App.QuestNamedParams.AddNumber("chujianmaxcombat", 30).WithName("锄奸最大战斗时间").WithDesc("锄奸多少秒没结束就取消，默认30秒，小于等于0不会取消")
-
     App.QuestNamedParams.AddNumber("dummytransfergold", 500).WithName("Dummy生活费转账金额").WithDesc("每次有ID要生活费时转多少gold")
     App.QuestNamedParams.AddNumber("dummyminkey", 15).WithName("Dummy钥匙囤积数量").WithDesc("大米保持身上至少有多少把钥匙")
+    App.QuestNamedParams.AddNumber("xuemonoreconnect", 0).WithName("血魔取消重连").WithDesc("血魔取消重连，0为不取消，非0为取消")
 
 })()
