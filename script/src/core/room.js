@@ -56,7 +56,7 @@
     App.BindEvent("core.roomname", App.Core.Room.OnName)
     App.Core.Room.OnDesc = function (event) {
         if (App.Core.Room.DescStart && App.Core.Room.Desc.length <= App.Core.Room.MaxDescLines) {
-            if ( App.Core.Room.Current.Data["core.brokenroom"] == true) {
+            if (App.Core.Room.Current.Data["core.brokenroom"] == true) {
                 App.Core.Room.OnExit(event, true)
                 return
             }
@@ -184,5 +184,8 @@
     //非战斗房间的记录，可以通过这个防止在非战斗房间发呆
     App.BindEvent("core.nofight", function () {
         App.Map.Room.Data["NoFight"] = true
+    })
+    App.BindEvent("core.nosummon", function () {
+        App.Map.Room.Data["NoSummon"] = true
     })
 })(App)

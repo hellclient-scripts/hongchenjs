@@ -616,6 +616,7 @@
                     }
                 }
                 map.Context.WithRoomTags(this.Option.RoomTags)
+                map.Context.WithBlacklist(this.Option.Blacklist)
                 this.Vehicle.OnInitTags(this, map)
                 this.OnInitTags(this, map)
             }
@@ -647,6 +648,7 @@
         RoomTags = []
         CommandWhitelist = []
         CommandNotContains = []
+        Blacklist=[]
         ApplyTo(move, map) {
             move.Option = this
         }

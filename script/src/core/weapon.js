@@ -330,7 +330,7 @@
     }))
     //注册召唤主武器的准备
     App.Proposals.Register("summon", App.Proposals.NewProposal(function (proposals, context, exclude) {
-        if (App.Core.Weapon.Wield.length && App.Core.Weapon.Wield[0].ID.indexOf(" ") == -1 && !App.Core.Weapon.NoSummon) {
+        if (App.Core.Weapon.Wield.length && App.Core.Weapon.Wield[0].ID.indexOf(" ") == -1 && !App.Core.Weapon.NoSummon && !App.Map.Room.Data["NoSummon"]) {
             if (App.Data.Item.List.FindByIDLower(App.Core.Weapon.Wield[0].ID).First() == null) {
                 return () => {
                     App.Commands.PushCommands(

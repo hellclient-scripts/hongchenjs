@@ -11,11 +11,9 @@ $.Module(function (App) {
         "枯骨坑": true,
         "乱坟岗": true,
     }
-    Xuemo.NoSearchRoom = ["mazemap-7-0", "mazemap-7-7"]
+    Xuemo.NoSearchRoom = ["mazemap-0-0", "mazemap-7-0"]
     Xuemo.NoSearch = (move, map) => {
-        Xuemo.NoSearchRoom.forEach((r) => {
-            map.Context.Blacklist[r] = true
-        })
+        move.Option.Blacklist = Xuemo.NoSearchRoom
     }
     Xuemo.Reconnecting = false
     Xuemo.All = 0
@@ -357,6 +355,9 @@ $.Module(function (App) {
     Xuemo.Reconnect = (callback) => {
         if (Xuemo.Reconnecting) { return }
         Xuemo.LastRoom = App.Map.Room.ID
+        if (!App.Map.Room.ID == Xuemo.Data.聚灵法阵) {
+            Xuemo.LastRoom = ""
+        }
         Xuemo.OnConnect = callback
         Xuemo.Reconnecting = true
         App.Reconnect(1000, Xuemo.Connect0)
@@ -372,6 +373,15 @@ $.Module(function (App) {
             $.Nobusy(),
             $.Function(callback),
         )
+        if (Xuemo.LastRoom == Xuemo.Data.聚灵法阵) {
+            App.Insert($.Function(App.Core.Fuben.LoadMazeMap),
+                $.Function(() => {
+                    Xuemo.AddApth()
+                    App.Map.Room.ID = App.Core.Fuben.Current.Landmark["current"]
+                    $.Next()
+                }),
+            )
+        }
         $.Next()
     }
 
@@ -380,6 +390,18 @@ $.Module(function (App) {
         App.Map.Room.ID = Xuemo.LastRoom
         $.PushCommands(
             $.Function(App.Core.Emergency.CheckDeath),
+            $.Function(() => {
+                if (App.Map.Room.ID == "") {
+                    App.Insert($.Function(App.Core.Fuben.LoadMazeMap),
+                        $.Function(() => {
+                            Xuemo.AddApth()
+                            App.Map.Room.ID = App.Core.Fuben.Current.Landmark["current"]
+                            $.Next()
+                        }),
+                    )
+                }
+                $.Next()
+            }),
             $.Function(() => {
                 App.Core.Weapon.PickWeapon()
                 App.Look()
@@ -487,11 +509,13 @@ $.Module(function (App) {
     Xuemo.CheckSkeletonLich = () => {
         if (!Xuemo.RoomNames[App.Map.Room.Name]) {
             Note("不在副本内")
+            App.Map.Room.ID = ""
             Quest.Cooldown(120000)
             App.Fail()
             return
         }
         if (App.Map.Room.Name != "聚灵法阵") {
+            App.Map.Room.ID = ""
             App.Commands.Insert(
                 $.To(Xuemo.Data.聚灵法阵, App.Core.Fuben.InFuben, Xuemo.MoveData),
                 $.Function(Xuemo.KillSkeletonLich0)
@@ -539,7 +563,7 @@ $.Module(function (App) {
             }),
             $.Sync(),
             $.Rest(),
-            $.Function(Xuemo.KillSkeletonLich)
+            $.Function(Xuemo.CheckSkeletonLich)
         )
         $.Next()
     }
@@ -547,6 +571,8 @@ $.Module(function (App) {
     Xuemo.KillSkeletonLich = () => {
         if (!Xuemo.RoomNames[App.Map.Room.Name]) {
             Note("不在副本内")
+            App.Map.Room.ID = ""
+            Quest.Cooldown(120000)
             App.Fail()
             return
         }
@@ -721,34 +747,50 @@ $.Module(function (App) {
     //搜索逻辑
     Xuemo.Search = () => {
         $.RaiseStage("prepare")
-        $.Sync(),
-            $.PushCommands(
-                $.Rooms(App.Core.Fuben.Current.Rooms, App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData, Xuemo.NoSearch),
-                $.To("fuben-xuemo-entry", App.Core.Fuben.InFuben, Xuemo.MoveData, Xuemo.MoveData),
-                $.Function(() => {
-                    if (Xuemo.Data.Step == 4) {
-                        App.Send("give all to ding yi")
-                    }
-                    PlanReport.Execute()
+        $.Sync()
+        $.PushCommands(
+            $.Rooms(App.Core.Fuben.Current.Rooms.filter(e => e != Xuemo.Data.聚灵法阵), App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData, Xuemo.NoSearch),
+            $.To("fuben-xuemo-entry", App.Core.Fuben.InFuben, Xuemo.MoveData),
+            $.Function(() => {
+                if (Xuemo.Data.Step == 4) {
+                    App.Send("give all to ding yi")
+                }
+                PlanReport.Execute()
 
-                })
-            )
+            })
+        )
+        $.Next()
+    }
+    Xuemo.GoKillSK = () => {
+        $.RaiseStage("prepare")
+        $.Sync()
+        $.PushCommands(
+            $.To(Xuemo.Data.聚灵法阵, App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData),
+            $.To("fuben-xuemo-entry", App.Core.Fuben.InFuben, Xuemo.MoveData),
+            $.Function(() => {
+                if (Xuemo.Data.Step == 4) {
+                    App.Send("give all to ding yi")
+                }
+                PlanReport.Execute()
+
+            })
+        )
         $.Next()
     }
     Xuemo.KillXinWu = () => {
         $.RaiseStage("prepare")
-        $.Sync(),
-            $.PushCommands(
-                $.To(Xuemo.Data.荒庙, App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData),
-                $.To("fuben-xuemo-entry", App.Core.Fuben.InFuben, Xuemo.MoveData, Xuemo.MoveData),
-                $.Function(() => {
-                    if (Xuemo.Data.Step == 4) {
-                        App.Send("give all to ding yi")
-                    }
-                    PlanReport.Execute()
+        $.Sync()
+        $.PushCommands(
+            $.To(Xuemo.Data.荒庙, App.Core.Fuben.InFuben, Xuemo.Wanted, Xuemo.MoveData),
+            $.To("fuben-xuemo-entry", App.Core.Fuben.InFuben, Xuemo.MoveData),
+            $.Function(() => {
+                if (Xuemo.Data.Step == 4) {
+                    App.Send("give all to ding yi")
+                }
+                PlanReport.Execute()
 
-                })
-            )
+            })
+        )
         $.Next()
     }
     //Report给丁一作下一步的计划
@@ -801,6 +843,10 @@ $.Module(function (App) {
                     App.Next()
                     return
                 }
+                if (Xuemo.Data.Step == 4) {
+                    Xuemo.GoKillSK()
+                    return
+                }
                 if (Xuemo.Data.Step == 7) {
                     Xuemo.KillDingyi()
                     return
@@ -844,6 +890,8 @@ $.Module(function (App) {
             $.Function(() => {
                 if (!Xuemo.RoomNames[App.Map.Room.Name]) {
                     Note("不在副本内")
+                    App.Map.Room.ID = ""
+                    Quest.Cooldown(120000)
                     App.Fail()
                     return
                 }
